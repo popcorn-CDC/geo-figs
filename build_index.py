@@ -4,7 +4,9 @@
 import os, re, sys, html
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
-SKIP = {".git", ".github", "__pycache__"}
+SKIP = {".git", ".github", "__pycache__", "site-assets"}
+# 根目录 index.html 是有数品牌首页；自动生成的图库目录保留在 geometry.html。
+ROOT_INDEX = "geometry.html"
 
 CSS = """
   :root{color-scheme:light dark}
@@ -87,7 +89,7 @@ def write_index(path):
 
     entries = []
     for e in sorted(os.listdir(path)):
-        if e in SKIP or e.startswith(".") or e in ("index.html", "_name.txt"):
+        if e in SKIP or e.startswith(".") or e in ("index.html", "_name.txt") or (path == ROOT and e == ROOT_INDEX):
             continue
         full = os.path.join(path, e)
         if os.path.isdir(full):
@@ -120,11 +122,11 @@ def write_index(path):
 <body>
 <h1>{html.escape(name)}</h1>
 <div class="sub">{html.escape(sub)}</div>
-{crumb_html(path)}
+{'<div class="crumb"><a href="index.html">返回有数首页</a></div>' if path == ROOT else crumb_html(path)}
 {body}
 <div class="tip">几何动态图库 · 手机/iPad 上可直接拖动图形</div>
 </body></html>"""
-    with open(os.path.join(path, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(path, ROOT_INDEX if path == ROOT else "index.html"), "w", encoding="utf-8") as f:
         f.write(doc)
 
 def walk(path):

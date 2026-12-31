@@ -6,9 +6,12 @@
 
 ## 站内导航
 
+有数品牌首页位于根目录 `index.html`；原几何图库目录移至 `geometry.html`，现有动图 URL 保持不变。运行 `build_index.py` 仍会自动更新图库及分类索引，但不会覆盖品牌首页。
+
 | 链接 | 内容 |
 |---|---|
-| [首页](https://popcorn-cdc.github.io/geo-figs/) | 全部年级/考试入口 |
+| [有数首页](https://popcorn-cdc.github.io/geo-figs/) | 网站入口 |
+| [几何图库](https://popcorn-cdc.github.io/geo-figs/geometry.html) | 全部年级/考试入口 |
 | [七上 · 期中](https://popcorn-cdc.github.io/geo-figs/g07a/mid/) | 2026 清华附中朝阳 26③ 数轴跳跃点 |
 | [九上 · 期中](https://popcorn-cdc.github.io/geo-figs/g09a/mid/) | 2026 二中 / 四中 / 北京中学 |
 | [九上 · 期末](https://popcorn-cdc.github.io/geo-figs/g09a/final/) | 2025 海淀 第 8 题 |

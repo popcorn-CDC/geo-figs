@@ -1,44 +1,45 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>几何动态图库</title><style>
-  :root{color-scheme:light dark}
-  *{box-sizing:border-box}
-  body{margin:0;padding:22px 18px 40px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
-    background:#f7f8fa;color:#1d1f24;max-width:820px}
-  @media (prefers-color-scheme:dark){body{background:#14161a;color:#e9e9ec}
-    a.item{background:#1d2026!important;border-color:#2c3038!important}
-    .crumb a{color:#8ab4ff!important}}
-  h1{font-size:19px;margin:0 0 3px;font-weight:650}
-  .sub{font-size:12.5px;color:#6b7280;margin-bottom:16px}
-  .crumb{font-size:12.5px;margin-bottom:14px;line-height:1.8}
-  .crumb a{color:#3b5bdb;text-decoration:none}
-  .crumb i{color:#c0c4c9;font-style:normal;margin:0 5px}
-  a.item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e5e9;
-    border-radius:12px;padding:12px 14px;margin-bottom:8px;text-decoration:none;color:inherit}
-  a.item:active{opacity:.6}
-  .ico{font-size:15px;width:20px;text-align:center;flex:none}
-  .nm{flex:1;min-width:0;font-size:14.5px;line-height:1.35;word-break:break-word}
-  .nm small{display:block;font-size:11.5px;color:#6b7280;margin-top:2px;font-weight:400}
-  .n{font-size:11.5px;color:#6b7280;flex:none;font-variant-numeric:tabular-nums}
-  .empty{font-size:13px;color:#6b7280;padding:10px 2px}
-  .tip{margin-top:20px;font-size:12px;color:#6b7280;line-height:1.7}
-</style></head>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有数 · 小乖的数学世界</title>
+<meta name="description" content="有数，给数学学习多一点温度。小乖陪你从备课到课堂，从题目到理解。">
+<link rel="icon" href="site-assets/mark.png" type="image/png">
+<style>
+:root{--ink:#253d35;--muted:#68736a;--jade:#1c4d5c;--green:#47614a;--paper:#fffdf8;--cream:#f8f2e5;--gold:#e5ae4e;--line:#e7e3d6;--soft:#edf2e8;--radius:24px;--shadow:0 20px 70px #344c3520}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:94px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #127b8a;outline-offset:5px}
+.wrap{max-width:1240px;width:calc(100% - 64px);margin:0 auto}.top{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.94);backdrop-filter:blur(13px);border-bottom:1px solid var(--line)}.top .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;gap:12px;align-items:center}.brand img{width:42px;height:42px;border-radius:12px;object-fit:contain}.brand-word{display:flex;flex-direction:column;line-height:1.2}.brand-word strong{font-size:22px;letter-spacing:.1em}.brand-word small{font-size:11px;letter-spacing:.17em;color:var(--muted);margin-top:4px}.nav{display:flex;gap:30px;align-items:center;font-size:15px;font-weight:600}.nav a{padding:8px 0;color:var(--muted)}.nav a:hover{color:var(--jade)}.nav .nav-cta{background:var(--green);color:#fff;padding:10px 18px;border-radius:100px;font-size:14px}
+.hero{padding:50px 0 52px;background:linear-gradient(115deg,#fbf7ed 0,#fffdf8 46%,#ecf1e8 100%);border-bottom:1px solid var(--line)}.hero-grid{display:grid;grid-template-columns:.76fr 1.24fr;align-items:center;gap:48px}.eyebrow{font-size:13px;letter-spacing:.2em;font-weight:700;color:var(--green);display:flex;align-items:center;gap:10px}.eyebrow em{font-style:normal;padding:4px 12px;border-radius:100px;background:#e9ede1;color:var(--green);letter-spacing:.06em}.title{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-weight:800;font-size:clamp(42px,5vw,68px);letter-spacing:-.04em;line-height:1.18;margin:14px 0 18px}.title span{display:block;color:var(--jade)}.lead{font-size:17px;color:#54665a;max-width:36ch;margin:0 0 27px}.actions{display:flex;flex-wrap:wrap;gap:12px}.btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;padding:13px 22px;border-radius:14px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s;background:var(--green);color:white}.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px #253d3520}.btn.secondary{background:#fff9; border-color:#d9dfd3;color:var(--green)}.micro{margin:20px 0 0;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.micro img{width:40px;flex-shrink:0;animation:bob 4.5s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hero-art{position:relative;margin:0;border-radius:28px;overflow:hidden;border:1px solid #d8d6c8;background:#f1e1c8;box-shadow:var(--shadow)}.hero-art img{display:block;width:100%;height:auto;aspect-ratio:1672/941}.hero-art figcaption{position:absolute;bottom:14px;left:16px;padding:6px 12px;border:1px solid #fffa;background:#fff9;backdrop-filter:blur(12px);border-radius:100px;font-size:12px;color:#253d35}
+.section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:27px}.section-head h2{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:36px;letter-spacing:-.02em;line-height:1.35;margin:8px 0 0}.section-head p{margin:0;color:var(--muted);max-width:36ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);border-radius:22px;background:#fff;padding:26px;min-height:220px;position:relative;overflow:hidden}.card:nth-child(2){background:#eff4ea}.card:nth-child(3){background:#f9f0dc}.card .glyph{height:54px;width:54px;border-radius:16px;background:#edf1e9;display:grid;place-items:center;color:var(--green)}.card:nth-child(2) .glyph{background:#dce9d7}.card:nth-child(3) .glyph{background:#f3dfab}.card h3{font-size:23px;margin:18px 0 6px}.card p{font-size:16px;margin:0;color:#59675c}.card .tag{font-size:13px;color:var(--green);font-weight:700;display:block;margin-top:14px}.card .glyph svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.demo-sec{background:#f0f3ea;border-block:1px solid #e1e8dc}.demo{display:grid;grid-template-columns:1fr 1.18fr;gap:34px;align-items:center}.demo h2{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:36px;line-height:1.35;margin:7px 0 18px}.demo .details{font-size:16px;color:#54665a;max-width:44ch}.formula{display:inline-flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border:1px solid #dce6d6;border-radius:13px;font-size:23px;font-family:Georgia,serif;color:var(--jade);margin:13px 0}.demo-ui{border:1px solid #dae2d3;border-radius:24px;padding:22px;background:white;box-shadow:0 12px 28px #334b3512}.demo-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.demo-top h3{margin:0;font-size:19px}.demo-top span{font-size:13px;padding:5px 10px;background:#eef4e9;border-radius:100px;color:var(--green);font-weight:700}.graph{width:100%;height:auto;display:block;border-radius:12px;background:#fbfcfa;margin:12px 0}.sliderrow{display:grid;grid-template-columns:auto 1fr auto;gap:15px;align-items:center;color:var(--jade);font-weight:700}.sliderrow input{width:100%;accent-color:var(--green)}output{font-variant-numeric:tabular-nums;min-width:8ch;text-align:right}.demo-desc{font-size:13px;color:var(--muted);margin:9px 0 0}
+.end{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 40px;border:1px solid var(--line);border-radius:24px;background:#fbf6e9}.end .side{display:flex;gap:20px;align-items:center}.end img{width:88px;height:88px}.end h2{font-size:26px;margin:0 0 6px}.end p{margin:0;color:var(--muted)}.end a{white-space:nowrap}.footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:13px}.footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.footer strong{color:var(--green)}
+@media(max-width:960px){.wrap{width:calc(100% - 40px)}.hero-grid{gap:30px;grid-template-columns:1fr 1.13fr}.title{font-size:46px}.nav{gap:18px}.card{padding:23px}.hero-art{border-radius:20px}}
+@media(max-width:720px){.wrap{width:calc(100% - 32px)}.top .wrap{height:65px;gap:12px}.brand img{width:36px;height:36px}.brand-word strong{font-size:19px}.brand-word small{font-size:10px}.nav{gap:15px}.nav a:not(.nav-cta){display:none}.nav .nav-cta{padding:9px 13px}.hero{padding:32px 0 34px}.hero-grid{grid-template-columns:1fr;gap:27px}.title{font-size:45px;margin:10px 0 12px}.lead{font-size:16px;margin-bottom:19px}.hero-art{border-radius:19px}.micro{margin-top:13px}.section{padding:45px 0}.section-head{display:block}.section-head h2,.demo h2{font-size:30px}.section-head p{margin-top:10px}.cards{grid-template-columns:1fr;gap:12px}.card{min-height:auto;padding:20px;display:grid;grid-template-columns:52px 1fr;column-gap:15px}.card .glyph{grid-row:span 3}.card h3{font-size:21px;margin:0}.card p{font-size:15px}.card .tag{margin-top:7px}.demo{grid-template-columns:1fr;gap:22px}.demo-ui{padding:16px}.end{display:block;padding:24px}.end img{width:64px;height:64px}.end .side{gap:12px}.end h2{font-size:22px}.end a{margin-top:18px}.hero-art figcaption{font-size:10px;bottom:8px;left:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body>
-<h1>几何动态图库</h1>
-<div class="sub">按考试分类归档；点开即用，可拖动图形。</div>
-
-<a class="item" href="g07a/"><span class="ico">📁</span><span class="nm">七年级上</span><span class="n">1 页</span></a>
-<a class="item" href="g07b/"><span class="ico">📁</span><span class="nm">七年级下</span><span class="n">空</span></a>
-<a class="item" href="g08a/"><span class="ico">📁</span><span class="nm">八年级上</span><span class="n">空</span></a>
-<a class="item" href="g08b/"><span class="ico">📁</span><span class="nm">八年级下</span><span class="n">空</span></a>
-<a class="item" href="g09a/"><span class="ico">📁</span><span class="nm">九年级上</span><span class="n">14 页</span></a>
-<a class="item" href="g09b/"><span class="ico">📁</span><span class="nm">九年级下</span><span class="n">空</span></a>
-<a class="item" href="m0/"><span class="ico">📁</span><span class="nm">零模</span><span class="n">空</span></a>
-<a class="item" href="m1/"><span class="ico">📁</span><span class="nm">一模</span><span class="n">空</span></a>
-<a class="item" href="m2/"><span class="ico">📁</span><span class="nm">二模</span><span class="n">1 页</span></a>
-<a class="item" href="m3/"><span class="ico">📁</span><span class="nm">三模</span><span class="n">空</span></a>
-<a class="item" href="xx/"><span class="ico">📁</span><span class="nm">小学</span><span class="n">空</span></a>
-<a class="item" href="zk/"><span class="ico">📁</span><span class="nm">中考</span><span class="n">空</span></a>
-<div class="tip">几何动态图库 · 手机/iPad 上可直接拖动图形</div>
+<header class="top"><div class="wrap"><a class="brand" href="#home" aria-label="有数首页"><img src="site-assets/mark.png" alt=""><div class="brand-word"><strong>有数</strong><small>MATH YANG</small></div></a><nav class="nav" aria-label="首页导航"><a href="#about">认识有数</a><a href="#experience">互动体验</a><a href="#resources">资源入口</a><a class="nav-cta" href="#experience">开始探索</a></nav></div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow"><em>小乖的数学世界</em> XIAOGUAI.VIP</div><h1 class="title">心中有数，<span>眼里有光。</span></h1><p class="lead">数学不只是答案。把复杂的问题讲清楚，让每一次理解都有一点温度。小乖陪你走进有数的数学课堂。</p><div class="actions"><a class="btn" href="#experience">体验互动讲解</a><a class="btn secondary" href="geometry.html">进入几何图库</a></div><p class="micro"><img src="site-assets/cat.png" alt="小乖猫咪图标">一间有阳光、猫咪与数学的数字书房</p></div><figure class="hero-art"><img src="site-assets/cover.jpg" alt="有数 App 正式封面：小乖猫咪伏在几何练习本旁，阳光穿过书房的窗户"><figcaption>源自有数 App 的正式视觉</figcaption></figure></div></section>
+<section id="about" class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">从理解到表达</div><h2>让备课与学习自然发生。</h2></div><p>把数学研究、讲义制作和课堂讲解组织在同一个有温度的工作空间。</p></div><div class="cards">
+<article class="card"><div class="glyph"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h16c3 0 5 2 5 5v15H9c-2 0-4-2-4-4V7z"/><path d="M9 7v20M13 13h9M13 18h7"/></svg></div><h3>备课研究</h3><p>从题目出发，梳理解题路径、关键条件与容易混淆的地方。</p><span class="tag">看见数学结构</span></article>
+<article class="card"><div class="glyph"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="3"/><path d="M12 10h8M12 15h8M12 20h4M19 22l2 2 4-4"/></svg></div><h3>有序讲义</h3><p>把精选题目、知识脉络和练习安排组合成清晰的教学材料。</p><span class="tag">让每一页都有效</span></article>
+<article class="card"><div class="glyph"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="17" rx="3"/><path d="M9 17l6-8 6 8zM12 27h8M16 22v5"/></svg></div><h3>互动课堂</h3><p>用图形、动画与逐步讲解，把抽象关系变成可以探索的对象。</p><span class="tag">动一动就明白</span></article>
+</div></div></section>
+<section id="experience" class="section demo-sec"><div class="wrap demo"><div><div class="eyebrow">一小段数学体验</div><h2>先动手，再理解。</h2><p class="details">让学生亲手移动坐标上的点，观察变量之间的关系。改变横坐标，纵坐标会怎样变化？这是一段独立的网页交互示例。</p><div class="formula">y = 2x + 1</div><p class="details">拖动右侧滑块，看看函数图像上的点如何移动。可以用鼠标、触屏或键盘操作。</p></div><div class="demo-ui"><div class="demo-top"><h3>一次函数 · 互动示例</h3><span>可操作</span></div>
+<svg class="graph" id="graph" viewBox="0 0 520 280" role="img" aria-label="一次函数 y 等于 2x 加 1 的坐标图"><defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse" x="260" y="140"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#e2eadf" stroke-width="1"/></pattern><clipPath id="plot"><rect x="26" y="15" width="468" height="250" rx="5"/></clipPath></defs><rect x="26" y="15" width="468" height="250" fill="url(#grid)" rx="5"/><g clip-path="url(#plot)"><path d="M26 140H494M260 15V265" stroke="#a1aba1" stroke-width="1.4"/><path d="M110 404L410 -196" stroke="#42654f" stroke-width="3.5" stroke-linecap="round"/></g><g font-size="13" fill="#748076" font-family="Arial,sans-serif"><text x="481" y="134">x</text><text x="267" y="28">y</text><text x="266" y="155">0</text><text x="293" y="155">1</text><text x="218" y="155">−1</text></g><path id="guide" d="" stroke="#b99b62" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/><circle id="pointHalo" cx="260" cy="104" r="15" fill="#edc56c" opacity=".28"/><circle id="point" cx="260" cy="104" r="7" fill="#d59b36" stroke="#fff" stroke-width="2.5"/></svg>
+<label class="sliderrow"><span>x =</span><input id="slider" type="range" min="-2" max="1" step=".1" value="0" aria-label="改变横坐标 x"><output for="slider" id="xy">0.0, y = 1.0</output></label><p class="demo-desc" id="hint" aria-live="polite">当 x = 0 时，y = 1。</p></div></div></section>
+<section id="resources" class="section"><div class="wrap"><div class="end"><div class="side"><img src="site-assets/cat.png" alt=""><div><h2>小乖的书房，慢慢长大。</h2><p>现有几何动态图库已开放，按年级、考试分类，点击即可查看交互图形。后续可按需开放课程材料与软件下载。</p></div></div><div class="actions"><a class="btn" href="geometry.html">几何动态图库</a><a class="btn secondary" href="https://github.com/popcorn-CDC/geo-figs" target="_blank" rel="noopener noreferrer">GitHub 开发者入口</a></div></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><span><strong>有数 · MATH YANG</strong>　数学有温度，学习有方向。</span><span>xiaoguai.vip · 有数数学</span></div></footer>
+<script>
+const slider=document.getElementById('slider'),point=document.getElementById('point'),halo=document.getElementById('pointHalo'),guide=document.getElementById('guide'),xy=document.getElementById('xy'),hint=document.getElementById('hint');
+function update(){const x=Number(slider.value),y=2*x+1,cx=260+36*x,cy=140-36*y;point.setAttribute('cx',cx);point.setAttribute('cy',cy);halo.setAttribute('cx',cx);halo.setAttribute('cy',cy);guide.setAttribute('d',`M ${cx} 140 V ${cy} H 260`);xy.value=`${x.toFixed(1)}, y = ${y.toFixed(1)}`;hint.textContent=`当 x = ${x.toFixed(1)} 时，y = ${y.toFixed(1)}。`;}
+slider.addEventListener('input',update);update();
+</script>
 </body></html>
