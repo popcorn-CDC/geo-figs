@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2024北京大兴初三二模 28题 完美等直点 · 双滑杆动图</title>
+<style>
+html,body{margin:0;padding:0;background:#fff;color:#111;font-family:"Songti SC","SimSun",serif}
+.wrap{padding:8px 12px 12px;position:relative}
+.gw-step{font-size:14.5px;line-height:1.5;margin:0 0 6px;color:#222}
+.stage{position:relative;width:100%;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:400px}
+.ctrl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.ctrl label{font-size:14px;white-space:nowrap}
+.ctrl input[type=range]{width:170px}
+.val{font-family:"Times New Roman",Times,serif;font-size:14px;min-width:5.5em;display:inline-block;text-align:right}
+.btn{font:inherit;font-size:14px;padding:5px 14px;border:1px solid #2877B9;background:#fff;color:#2877B9;border-radius:6px;cursor:pointer}
+.lg{font-size:13.5px;line-height:1.6;color:#333;margin-top:8px;padding:7px 10px;background:#fafbfc;border-left:3px solid #2877B9;border-radius:4px}
+.sw{display:inline-block;width:20px;height:3px;vertical-align:middle;margin:0 4px}
+</style></head><body>
+<div style="position:absolute;top:6px;right:10px;font-size:12px;color:#999" id="ver">v1214-dx28</div>
+<div class="wrap">
+<p class="gw-step">③ N 在 x 轴上（−2≤n≤4）、M 在圆 (x−1)²+(y−1)²=2 上各自运动，T 由「N 绕 T 逆时针 90° 到 M」唯一确定。<b>拖两个滑杆让 N、M 分别动，或点播放看两者同时动时 T 的变化。</b></p>
+<div class="stage"><svg id="svg" viewBox="0 0 520 470" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="ctrl">
+  <label>N 位置 n=<span class="val" id="vn">0.00</span></label>
+  <input id="rn" type="range" min="-2" max="4" step="0.02" value="0">
+  <label>M 角 θ=<span class="val" id="vt">135°</span></label>
+  <input id="rt" type="range" min="0" max="360" step="1" value="135">
+  <button class="btn" id="play" type="button">▶ 播放</button>
+  <button class="btn" id="reset" type="button">重置</button>
+</div>
+<div class="lg">
+<span class="sw" style="background:#222"></span>题目原有：M 的给定圆、x 轴&nbsp;&nbsp;
+<span class="sw" style="background:#EA821B"></span>M 与其轨迹&nbsp;&nbsp;
+<span class="sw" style="background:#11834A"></span>T 圆轨迹（固定 N 时）&nbsp;&nbsp;
+<span class="sw" style="background:#2877B9"></span>T 直线轨迹（固定 M 时）<br>
+固定 N 让 M 绕圆整圈 → <b>T 走圆</b>（圆心 (n/2, 1−n/2)、半径 1）；固定 M 让 N 沿线滑动 → <b>T 走直线</b>（s=a−t）。两轨迹交点即当前 T。t 总范围 <b>[−2, 3]</b>。
+</div>
+</div>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg',svg=document.getElementById('svg');
+  var rn=document.getElementById('rn'),rt=document.getElementById('rt');
+  var vn=document.getElementById('vn'),vt=document.getElementById('vt');
+  var playBtn=document.getElementById('play'),resetBtn=document.getElementById('reset');
+  var SC=88,OX=30,OY=22;
+  function m(p){return [OX+(p[0]+0.6)*SC, OY+(2.6-p[1])*SC];}
+  function el(tag,a,parent){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);(parent||svg).appendChild(e);return e;}
+  function txt(x,y,s,color,size,anchor){var t=el('text',{x:x,y:y,'font-size':size||14,'font-family':'Times New Roman, serif','text-anchor':anchor||'middle',fill:color||'#222'});t.textContent=s;return t;}
+  function poly(pts,color,w,dash){var d='';for(var i=0;i<pts.length;i++){var q=m(pts[i]);d+=(i?' L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}return el('path',{d:d,fill:'none',stroke:color,'stroke-width':w||2,'stroke-dasharray':dash||''});}
+  function seg(p,q,color,w,dash){poly([p,q],color,w,dash);}
+  function dot(p,r,color,hollow){var q=m(p);return el('circle',{cx:q[0],cy:q[1],r:r,fill:hollow?'#fff':color,stroke:color,'stroke-width':hollow?2:0});}
+  function fmt(v,n){var p=Math.pow(10,n||2);return (Math.round(v*p)/p).toFixed(n||2);}
+  function Tof(n,a,b){return [(n+a-b)/2,(a+b-n)/2];}
+
+  function draw(){
+    svg.innerHTML='';
+    var n=parseFloat(rn.value),th=parseFloat(rt.value)*Math.PI/180;
+    var a=1+Math.SQRT2*Math.cos(th),b=1+Math.SQRT2*Math.sin(th);
+    var M=[a,b],N=[n,0],T=Tof(n,a,b);
+    vn.textContent=fmt(n,2);vt.textContent=Math.round(th*180/Math.PI)+'°';
+
+    /* 题目原有：x 轴 + N 的可动区间 + M 的给定圆（黑） */
+    seg([-0.5,0],[4.4,0],'#222',1.6);
+    seg([-2,0],[4,0],'#222',3.5,'7 5');
+    var mc=[];for(var i=0;i<=128;i++){var f=i*2*Math.PI/128;mc.push([1+Math.SQRT2*Math.cos(f),1+Math.SQRT2*Math.sin(f)]);}
+    poly(mc,'#222',2);
+    var c=m([1,1]);txt(c[0],c[1]-14,'圆心(1,1)','#222',12);
+
+    /* 新增彩色：N 动区端点、T 的圆轨迹（绿，固定n）、T 的直线轨迹（蓝虚线，固定M） */
+    var tc=[n/2,1-n/2],tl=[];for(var j=0;j<=128;j++){var g=j*2*Math.PI/128;tl.push([tc[0]+Math.cos(g),tc[1]+Math.sin(g)]);}
+    poly(tl,'#11834A',2.6);
+    var t1=Tof(-2,a,b),t2=Tof(4,a,b);
+    seg(t1,t2,'#2877B9',2.2,'6 5');
+    var tcp=m(tc);dot(tc,3.5,'#11834A',true);txt(tcp[0]+10,tcp[1]-10,'T圆心','#11834A',12,'start');
+
+    /* 当前构型：TN⊥TM、TN=TM */
+    seg(T,N,'#9aa3ad',1.6,'5 4');
+    seg(T,M,'#EA821B',2.4);
+    var u=[N[0]-T[0],N[1]-T[1]],v=[M[0]-T[0],M[1]-T[1]];
+    var L=Math.hypot(u[0],u[1]);u=[u[0]/L*0.16,u[1]/L*0.16];
+    L=Math.hypot(v[0],v[1]);v=[v[0]/L*0.16,v[1]/L*0.16];
+    seg([T[0]+u[0],T[1]+u[1]],[T[0]+u[0]+v[0],T[1]+u[1]+v[1]],'#EA821B',1.8);
+
+    dot(N,6,'#222');dot(M,6.5,'#EA821B');dot(T,6,'#11834A',true);
+    var np=m(N),mp=m(M),tp=m(T);
+    txt(np[0],np[1]+20,'N','#222',15);
+    txt(mp[0]+12,mp[1]-10,'M','#EA821B',15,'start');
+    txt(tp[0],tp[1]+20,'T','#11834A',15);
+
+    /* t 数轴条：[−2,3] 全程浅绿、当前位置游标 */
+    var bx=40,bw=440,by=440;
+    el('line',{x1:bx,y1:by,x2:bx+bw,y2:by,stroke:'#11834A','stroke-width':7,'stroke-opacity':.25},svg);
+    var frac=Math.max(0,Math.min(1,(T[0]+2)/5));
+    el('line',{x1:bx,y1:by,x2:bx+bw*frac,y2:by,stroke:'#EA821B','stroke-width':5},svg);
+    [-2,3].forEach(function(k,idx){
+      var x=bx+bw*(idx);el('rect',{x:x-15,y:by+9,width:30,height:16,fill:'#fff'},svg);
+      el('circle',{cx:x,cy:by,r:4,fill:'#fff',stroke:'#11834A','stroke-width':2},svg);
+      txt(x,by+22,(k===-2?'−2':'3'),'#11834A',13);
+    });
+    el('circle',{cx:bx+bw*frac,cy:by,r:6,fill:'#EA821B',stroke:'#fff','stroke-width':1.5},svg);
+    txt(bx+bw*frac,by-12,'t='+fmt(T[0],2),'#EA821B',13);
+  }
+
+  var playing=false,phase=0,raf=null;
+  function tick(){
+    if(!playing)return;
+    phase+=0.016;
+    var th=(phase*70)%360;
+    rt.value=th;
+    rn.value=-2+6*((Math.sin(phase*0.7)+1)/2);
+    draw();raf=requestAnimationFrame(tick);
+  }
+  playBtn.onclick=function(){playing=!playing;playBtn.textContent=playing?'❚❚ 暂停':'▶ 播放';if(playing)tick();else if(raf)cancelAnimationFrame(raf);};
+  resetBtn.onclick=function(){playing=false;playBtn.textContent='▶ 播放';if(raf)cancelAnimationFrame(raf);phase=0;rn.value=0;rt.value=135;draw();};
+  rn.oninput=draw;rt.oninput=draw;
+  window.geoWidget={play:playBtn.onclick,pause:function(){if(playing)playBtn.onclick();},seek:function(t){rn.value=-2+6*t;rt.value=360*t;draw();}};
+  draw();
+})();
+</script></body></html>

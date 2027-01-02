@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q23 尺规作图：视角最大点 P</title><style>html,body{margin:0;padding:0;background:#fff;color:#111111}
+body{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:16px;line-height:1.5;padding:14px 20px 20px}
+.gw-step{margin:0 0 8px;font-family:"STSongti-SC-Regular","SimSun",serif;font-size:15px;min-height:1.5em;color:#111111;letter-spacing:.2px}
+.gw-controls{display:flex;align-items:center;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid #e8e8e8}
+.gw-btn{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:14px;line-height:1.4;color:#111111;background:#fff;border:1px solid #c9c9c9;border-radius:6px;padding:6px 16px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background-color .15s ease,border-color .15s ease}
+.gw-btn:hover{background:#f5f5f5;border-color:#9a9a9a}
+.gw-btn:active{background:#ececec}
+.gw-btn:focus-visible{outline:2px solid #111111;outline-offset:2px}
+.gw-play{min-width:66px}
+.gw-slider{flex:1;min-width:80px;height:20px;margin:0;background:transparent;accent-color:#111111;-webkit-appearance:none;appearance:none;cursor:pointer}
+.gw-slider::-webkit-slider-runnable-track{height:3px;background:#d8d8d8;border-radius:2px}
+.gw-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:#fff;border:2px solid #111111;box-shadow:none}
+.gw-slider::-moz-range-track{height:3px;background:#d8d8d8;border-radius:2px}
+.gw-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #111111}
+.gw-value{font-family:"Times New Roman","STIXGeneral",serif;font-size:15px;white-space:nowrap;color:#111111;font-variant-numeric:tabular-nums;min-width:5em;text-align:right}
+
+.gw-q23-stage{position:relative;width:100%;background:#fff;overflow:hidden}
+.gw-q23-stage svg{display:block;width:100%;height:auto;background:#fff}
+.gw-q23-stage text.gw-cn{font-family:"STSongti-SC-Regular","SimSun",serif}
+.gw-q23-stage text.gw-math{font-family:"Times New Roman","STIXGeneral",serif;font-style:normal}
+.gw-q23-stage text.gw-sym{font-family:"Times New Roman","STIXGeneral",serif;font-style:italic}
+.gw-q23-stage text.gw-note{font-size:15px;fill:#333333}
+.gw-q23-stage text.gw-small{font-size:12.5px;fill:#626674}
+.gw-step-row{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:13.5px}
+.gw-step-row.gw-todo{fill:#9aa2b1}
+.gw-step-row.gw-active{fill:#111111;font-weight:600}
+.gw-step-row.gw-done{fill:#333333}
+.gw-formula{font-family:"Times New Roman","STIXGeneral",serif;font-size:15px;fill:#333333}
+</style></head><body>
+<p class="gw-step" id="gw-step">Q23 尺规作图：视角最大点 P</p>
+<div class="gw-q23-stage" id="gw-stage" data-recipe="construct-max-angle" data-duration-ms="3200">
+<svg viewBox="0 0 880 400" preserveAspectRatio="xMidYMid meet" aria-label="Q23 尺规作图视角最大点分步演示">
+<g id="gw-q23-geo"></g>
+<g id="gw-q23-notes">
+<text id="gw-n0" class="gw-step-row gw-todo" x="500" y="78">① 已知球门 AB 与边线 CD，∠ADC = 90°</text>
+<text id="gw-n1" class="gw-step-row gw-todo" x="500" y="106">② 延长 AB 交 CD 于 D</text>
+<text id="gw-n2" class="gw-step-row gw-todo" x="500" y="134">③ 取 AD 中点 M，以 AD 为直径作半圆（保留圆规弧）</text>
+<text id="gw-n3" class="gw-step-row gw-todo" x="500" y="162">④ 过 B 作垂线交半圆于 Q</text>
+<text id="gw-n4" class="gw-step-row gw-todo" x="500" y="190">⑤ 以 D 为圆心、DQ 为半径画弧交 CD 于 P，连 PA、PB</text>
+<text id="gw-f-proj" class="gw-formula" x="500" y="232" data-latex="$DQ^2 = DA\cdot DB\quad\text{（射影定理）}$">DQ² = DA· DB  （射影定理）</text>
+<text id="gw-f-radius" class="gw-formula" x="500" y="262" data-latex="$DP = DQ$">DP = DQ</text>
+<text id="gw-f-angle" class="gw-formula" x="500" y="292" data-latex="$\angle APB &gt; \angle AQB$">∠ APB &gt; ∠ AQB</text>
+<text id="gw-f-max" class="gw-formula" x="500" y="340" data-latex="$P\ \mathrm{对}\ AB\ \mathrm{的视角最大}$">P\ 对\ AB\ 的视角最大</text>
+<text class="gw-cn gw-small" x="500" y="52" style="font-size:16px;font-weight:600;fill:#111111">尺规作图 · 视角最大</text>
+<text class="gw-cn gw-small" x="500" y="368" style="fill:#626674">圆规弧保留不擦 · 步骤可连续回看</text>
+</g>
+</svg>
+</div>
+<div class="gw-controls"><button class="gw-btn gw-play" id="gw-play" type="button">播放作图</button>
+<button class="gw-btn gw-reset" id="gw-reset" type="button">重置</button>
+<input class="gw-slider" id="gw-range" type="range" min="0" max="4" step="0.010" value="0" aria-label="作图步骤滑块">
+<span class="gw-value" id="gw-value"></span></div>
+<script>
+(function(){
+  var cfg={"kind":"construct-max-angle","param":"s","min":0.0,"max":4.0,"step":0.01,"durationMs":3200,"style":{"black":"#333333","ref":"#9aa2b1","orange":"#ea8b3b","purple":"#8b5cf6","red":"#e06878","note":"#333333","small":"#626674","green":"#16a34a"},"geom":{"A":[140.0,66.0],"B":[140.0,154.0],"D":[140.0,330.0],"M":[140.0,198.0],"Q":[264.45079348883235,154.0],"P":[355.5550973649197,330.0],"semiR":132.0,"compR":166.32,"compOff":101.1846944947703,"I":[[241.1846944947703,198.0],[38.8153055052297,198.0]],"rDQ":215.5550973649197,"aQ":-0.9553166181245093,"aP":0.0,"Cleft":[30.0,330.0],"Cright":[440.0,330.0],"C":[44.0,330.0],"compCenter":[{"c":[140.0,66.0],"r":166.32,"a":0.9167866335633398,"sweep":0.3},{"c":[140.0,66.0],"r":166.32,"a":2.2248060200264534,"sweep":0.3},{"c":[140.0,330.0],"r":166.32,"a":-0.9167866335633398,"sweep":0.3},{"c":[140.0,330.0],"r":166.32,"a":-2.2248060200264534,"sweep":0.3}],"compSweep":0.3},"steps":["① 已知球门 AB 与边线 CD，∠ADC = 90°","② 延长 AB 交 CD 于 D","③ 取 AD 中点 M，以 AD 为直径作半圆（保留圆规弧）","④ 过 B 作垂线交半圆于 Q","⑤ 以 D 为圆心、DQ 为半径画弧交 CD 于 P，连 PA、PB"],"latex":{"proj":"$DQ^2 = DA\\cdot DB\\quad\\text{（射影定理）}$","radius":"$DP = DQ$","angle":"$\\angle APB \u003e \\angle AQB$","max":"$P\\ \\mathrm{对}\\ AB\\ \\mathrm{的视角最大}$"}};
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){if(attrs[k]!==''&&attrs[k]!=null)n.setAttribute(k,String(attrs[k]));}
+    parent.appendChild(n); return n;
+  }
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function line(p,q,color,w,dash){
+    var a={x1:p[0].toFixed(2),y1:p[1].toFixed(2),x2:q[0].toFixed(2),y2:q[1].toFixed(2),
+           stroke:color,'stroke-width':w,'stroke-linecap':'round'};
+    if(dash)a['stroke-dasharray']=dash;
+    return el('line',a,geo);
+  }
+  function dot(p,r,color){return el('circle',{cx:p[0].toFixed(2),cy:p[1].toFixed(2),r:r,fill:color},geo);}
+  function lab(p,s,color,dx,dy){
+    var t=el('text',{x:(p[0]+(dx||0)).toFixed(2),y:(p[1]+(dy||0)).toFixed(2),
+      'class':'gw-sym gw-small',fill:color||st.note},geo);
+    t.textContent=s; return t;
+  }
+  function arc(c,r,a0,a1,color,w,dash,steps){
+    var n=Math.max(2,steps||48), d='';
+    for(var i=0;i<=n;i++){
+      var a=a0+(a1-a0)*i/n;
+      var x=c[0]+r*Math.cos(a), y=c[1]+r*Math.sin(a);
+      d+=(i?' L':'M')+x.toFixed(2)+','+y.toFixed(2);
+    }
+    var at={d:d,fill:'none',stroke:color,'stroke-width':w,'stroke-linecap':'round'};
+    if(dash)at['stroke-dasharray']=dash;
+    return el('path',at,geo);
+  }
+  function rightAngle(p,dx,dy,color){
+    var s=11;
+    el('path',{d:'M'+(p[0]+dx*s).toFixed(2)+','+(p[1]+dy*s).toFixed(2)+
+      ' L'+(p[0]+dx*s*1.0+(-dy)*s).toFixed(2)+','+(p[1]+dy*s*1.0+dx*s).toFixed(2)+
+      ' L'+(p[0]+(-dy)*s).toFixed(2)+','+(p[1]+dx*s).toFixed(2),
+      fill:'none',stroke:color,'stroke-width':1.4},geo);
+  }
+
+  var geo=document.getElementById('gw-q23-geo');
+  var valueEl=document.getElementById('gw-value'), playBtn=document.getElementById('gw-play');
+  var resetBtn=document.getElementById('gw-reset'), range=document.getElementById('gw-range');
+  var st=cfg.style, G=cfg.geom, S=cfg.steps;
+  var noteEls=[],formulaEls={};
+  for(var i=0;i<S.length;i++)noteEls.push(document.getElementById('gw-n'+i));
+  ['proj','radius','angle','max'].forEach(function(k){formulaEls[k]=document.getElementById('gw-f-'+k);});
+
+  function updateNotes(s){
+    for(var i=0;i<noteEls.length;i++){
+      if(!noteEls[i])continue;
+      var cls = (i===0) ? 'gw-done' : (s>=i-1e-6 ? 'gw-done' : (s>i-1 ? 'gw-active':'gw-todo'));
+      noteEls[i].setAttribute('class','gw-step-row '+cls);
+    }
+    function op(key,th){if(formulaEls[key])formulaEls[key].style.opacity=s>=th?1:0.12;}
+    op('proj',2.55); op('radius',3.25); op('angle',3.55); op('max',3.8);
+  }
+
+  function draw(s){
+    geo.innerHTML='';
+    /* phase-based continuous reveal：每步在其区间内连续显现，圆规弧随 f 连续画出 */
+    var f0=clamp(s,0,1);      /* 步骤② 延长 AB→D：区间 [0,1] */
+    var f1=clamp(s-1,0,1);    /* 步骤③ 中点 M + 半圆 + 圆规弧：[1,2] */
+    var f2=clamp(s-2,0,1);    /* 步骤④ BQ⊥AD 交半圆于 Q：[2,3] */
+    var f3=clamp(s-3,0,1);    /* 步骤⑤ DQ 弧→P + PA/PB + 结论：[3,4] */
+    var A=G.A,B=G.B,D=G.D,M=G.M,Q=G.Q,P=G.P;
+
+    /* —— 步骤①：已知（黑色实线，始终可见） —— */
+    line(A,B,st.black,3.2);                 /* 球门 AB */
+    line(G.Cleft,G.Cright,st.black,1.8);    /* 边线 CD */
+    rightAngle(D,0,-1,st.black);            /* ∠ADC=90°（D 处直角标记） */
+    lab(A,'A',st.note,-14,-10); lab(B,'B',st.note,-14,-2);
+    lab(G.C,'C',st.note,-2,-10); lab(D,'D',st.note,-14,20);
+
+    /* —— 步骤②：延长 AB 交 CD 于 D（灰虚线，随 f0 连续延长） —— */
+    if(f0>0){
+      var E=[B[0]+(D[0]-B[0])*f0,B[1]+(D[1]-B[1])*f0];
+      line(B,E,st.ref,1.8,'5 4');
+    }
+
+    /* —— 步骤③：中点 M + 以 AD 为直径的半圆 + 圆规弧痕迹（连续画出） —— */
+    if(f1>0){
+      var a1=-Math.PI/2+Math.PI*f1;              /* 半圆：A(-90°)→D(+90°) 连续扫出 */
+      arc(M,G.semiR,-Math.PI/2,a1,st.black,2.0,null,64);
+      /* 圆规弧（作中垂线时的短弧痕迹）：每条从中心角向一侧连续扫出 */
+      for(var ci=0;ci<G.compCenter.length;ci++){
+        var cc=G.compCenter[ci], d0=cc.a;
+        var da=(G.compSweep)*f1;
+        arc(cc.c,cc.r,d0-cc.sweep/2,d0-cc.sweep/2+da,st.ref,1.5,'3 3',14);
+      }
+      if(f1>0.22){dot(M,3.6,st.black);lab(M,'M',st.note,-18,4);}
+    }
+
+    /* —— 步骤④：过 B 作垂线交半圆于 Q（灰虚线 BQ + 橙点 Q） —— */
+    if(f2>0){
+      var Qe=[B[0]+(Q[0]-B[0])*f2,B[1]+(Q[1]-B[1])*f2];
+      line(B,Qe,st.ref,1.6,'5 4');
+      var De=[D[0]+(Q[0]-D[0])*f2,D[1]+(Q[1]-D[1])*f2];
+      line(D,De,st.ref,1.3,'4 4');             /* DQ 辅助半径（为步骤⑤准备） */
+      if(f2>0.6)rightAngle(B,1,0,st.ref);
+      if(f2>0.55){dot(Q,5.2,st.orange);lab(Q,'Q',st.orange,8,-9);}
+    }
+
+    /* —— 步骤⑤：以 D 为圆心 DQ 为半径画弧交 CD 于 P + 连 PA/PB —— */
+    if(f3>0){
+      var aa=G.aQ+(G.aP-G.aQ)*f3;               /* 紫虚线弧：Q 方向连续扫到 P(CD 上) */
+      arc(D,G.rDQ,G.aQ,aa,st.purple,2.3,'6 4',64);
+      if(f3>0.5){dot(P,5.2,st.purple);lab(P,'P',st.purple,8,22);}
+      var fl=clamp((f3-0.25)/0.75,0,1);
+      if(fl>0){
+        var Ae=[P[0]+(A[0]-P[0])*fl,P[1]+(A[1]-P[1])*fl];
+        var Be=[P[0]+(B[0]-P[0])*fl,P[1]+(B[1]-P[1])*fl];
+        line(P,Ae,st.red,2.5); line(P,Be,st.red,2.5);
+      }
+    }
+
+    valueEl.textContent='步骤 '+s.toFixed(2);
+    range.value=String(s);
+    updateNotes(s);
+  }
+
+  var raf=null,v=cfg.min;
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}playBtn.textContent='播放';}
+  var last=performance.now();
+  function tick(now){
+    var dt=(now-last)/1000; last=now;
+    v+=dt*(cfg.max-cfg.min)/(cfg.durationMs/1000);
+    if(v>=cfg.max){v=cfg.max;draw(v);stop();return;}
+    draw(v);raf=requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click',function(){
+    if(raf){stop();return;}
+    playBtn.textContent='暂停';
+    v=parseFloat(range.value);if(v>=cfg.max)v=cfg.min;
+    last=performance.now();raf=requestAnimationFrame(tick);
+  });
+  resetBtn.addEventListener('click',function(){stop();v=cfg.min;draw(v);});
+  range.addEventListener('input',function(){stop();v=parseFloat(range.value);draw(v);});
+  function seek(t){stop();var q=Number(t);if(!isFinite(q))q=0;
+    v=cfg.min+(cfg.max-cfg.min)*clamp(q,0,1);draw(v);}
+  window.geoWidget={
+    play:function(){playBtn.click();},pause:stop,seek:seek,
+    seekValue:function(x){stop();var q=Number(x);if(isFinite(q)){v=clamp(q,cfg.min,cfg.max);draw(v);}},
+    value:function(){return v;}
+  };
+  var qs=new URLSearchParams(location.search);
+  var qv=qs.get('s')||qs.get('step')||qs.get('x');
+  if(qv!=null){var qx=parseFloat(qv);if(isFinite(qx))v=clamp(qx,cfg.min,cfg.max);}
+  draw(v);
+})();
+</script></body></html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q16：二次函数与三个交点（韦达定理）</title><style>html,body{margin:0;padding:0;background:#fff;color:#111111}
+body{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:16px;line-height:1.5;padding:18px 22px 26px}
+.gw-step{margin:0 0 10px;font-family:"STSongti-SC-Regular","SimSun",serif;font-size:15px;min-height:1.5em;color:#111111;letter-spacing:.2px}
+.gw-stage{position:relative;width:100%;height:520px;background:#fff;overflow:hidden}
+.gw-stage svg{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff}
+.gw-ref{opacity:.5}
+.gw-controls{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid #e8e8e8}
+/* 控件：圆润克制——细边框、淡灰 hover、黑字白底，无实心蓝、无重阴影 */
+/* fb-004：按钮文字必须横排单行；nowrap + flex-shrink:0 防窄容器把「重置」拆成竖排 */
+.gw-btn{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:14px;line-height:1.4;color:#111111;background:#fff;border:1px solid #c9c9c9;border-radius:6px;padding:6px 16px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background-color .15s ease,border-color .15s ease}
+.gw-btn:hover{background:#f5f5f5;border-color:#9a9a9a}
+.gw-btn:active{background:#ececec}
+.gw-btn:focus-visible{outline:2px solid #111111;outline-offset:2px}
+.gw-play{min-width:66px}
+.gw-reset{min-width:0}
+.gw-slider{flex:1;min-width:80px;height:20px;margin:0;background:transparent;accent-color:#111111;-webkit-appearance:none;appearance:none;cursor:pointer}
+.gw-slider:focus{outline:none}
+.gw-slider::-webkit-slider-runnable-track{height:3px;background:#d8d8d8;border-radius:2px}
+.gw-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:#ffffff;border:2px solid #111111;box-shadow:none;transition:border-color .15s ease}
+.gw-slider::-webkit-slider-thumb:hover{border-color:#4a4a4a}
+.gw-slider::-moz-range-track{height:3px;background:#d8d8d8;border-radius:2px}
+.gw-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#ffffff;border:2px solid #111111;box-shadow:none}
+.gw-value{font-family:"Times New Roman","STIXGeneral",serif;font-size:15px;white-space:nowrap;color:#111111;font-variant-numeric:tabular-nums;min-width:5em;text-align:right;letter-spacing:.2px}
+.gw-status{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:14px;margin-top:8px;min-height:1.3em;color:#111111}
+/* 中文宋体；字母 Times 斜体；数字/括号/+-=/ 关系符 Times 正体 */
+.gw-stage svg text,.gw-stage svg g[data-math-label]{font-family:"Times New Roman","STIXGeneral",serif}
+.gw-stage svg tspan[font-style="italic"]{font-style:italic}
+.gw-stage svg text:not([font-style="italic"]),.gw-stage svg tspan:not([font-style="italic"]){font-style:normal}
+/* fb-006：齿轮分栏里的中文说明走宋体，数字/角度沿用 Times 正体 */
+.gw-gear-svg text.gw-cn{font-family:"STSongti-SC-Regular","SimSun",serif}
+.gw-gear-svg text.gw-small{font-size:13px;fill:#4a4a4a}
+.gw-gear-svg text.gw-note{font-size:14px;fill:#111111}
+.gw-q16-stage{width:100%;background:#fff;overflow:hidden}
+.gw-q16-stage svg{display:block;width:100%;height:auto;background:#fff}
+.gw-q16-stage text.gw-cn{font-family:"STSongti-SC-Regular","SimSun",serif}
+.gw-q16-stage text.gw-math{font-family:"Times New Roman","STIXGeneral",serif;font-style:normal}
+.gw-q16-stage text.gw-sym{font-family:"Times New Roman","STIXGeneral",serif;font-style:italic}
+.gw-q16-stage .gw-controls{margin-top:10px;padding-top:10px}
+</style></head><body>
+<p class="gw-step" id="gw-step">Q16：二次函数与三个交点（韦达定理）</p>
+<div class="gw-recipe-stage gw-q16-stage" id="gw-stage" data-recipe="function-intersections" data-panels="geometry,notes" data-duration-ms="3200">
+<svg viewBox="0 0 880 320" preserveAspectRatio="xMidYMid meet" aria-label="二次函数与三个交点：韦达定理演示">
+<g id="gw-q16-static"></g>
+<g id="gw-q16-dynamic"></g>
+<g id="gw-q16-notes"></g>
+</svg>
+<template id="gw-engine-keyframe"><svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460"><title>Q16：二次函数与三个交点（韦达定理）</title><g stroke-linecap="round" stroke-linejoin="round"><path d="M 46.601 460 L 46.957 459.283 M 46.957 459.283 L 48.522 456.139 M 48.522 456.139 L 50.087 453.011 M 50.087 453.011 L 51.652 449.898 M 51.652 449.898 L 53.217 446.799 M 53.217 446.799 L 54.783 443.716 M 54.783 443.716 L 56.348 440.647 M 56.348 440.647 L 57.913 437.594 M 57.913 437.594 L 59.478 434.555 M 59.478 434.555 L 61.043 431.531 M 61.043 431.531 L 62.609 428.523 M 62.609 428.523 L 64.174 425.529 M 64.174 425.529 L 65.739 422.55 M 65.739 422.55 L 67.304 419.587 M 67.304 419.587 L 68.87 416.638 M 68.87 416.638 L 70.435 413.704 M 70.435 413.704 L 72 410.785 M 72 410.785 L 73.565 407.882 M 73.565 407.882 L 75.13 404.993 M 75.13 404.993 L 76.696 402.119 M 76.696 402.119 L 78.261 399.26 M 78.261 399.26 L 79.826 396.416 M 79.826 396.416 L 81.391 393.587 M 81.391 393.587 L 82.957 390.773 M 82.957 390.773 L 84.522 387.974 M 84.522 387.974 L 86.087 385.19 M 86.087 385.19 L 87.652 382.421 M 87.652 382.421 L 89.217 379.667 M 89.217 379.667 L 90.783 376.928 M 90.783 376.928 L 92.348 374.204 M 92.348 374.204 L 93.913 371.494 M 93.913 371.494 L 95.478 368.8 M 95.478 368.8 L 97.043 366.121 M 97.043 366.121 L 98.609 363.457 M 98.609 363.457 L 100.174 360.807 M 100.174 360.807 L 101.739 358.173 M 101.739 358.173 L 103.304 355.554 M 103.304 355.554 L 104.87 352.949 M 104.87 352.949 L 106.435 350.36 M 106.435 350.36 L 108 347.785 M 108 347.785 L 109.565 345.226 M 109.565 345.226 L 111.13 342.681 M 111.13 342.681 L 112.696 340.152 M 112.696 340.152 L 114.261 337.637 M 114.261 337.637 L 115.826 335.138 M 115.826 335.138 L 117.391 332.653 M 117.391 332.653 L 118.957 330.184 M 118.957 330.184 L 120.522 327.729 M 120.522 327.729 L 122.087 325.289 M 122.087 325.289 L 123.652 322.864 M 123.652 322.864 L 125.217 320.455 M 125.217 320.455 L 126.783 318.06 M 126.783 318.06 L 128.348 315.68 M 128.348 315.68 L 129.913 313.315 M 129.913 313.315 L 131.478 310.965 M 131.478 310.965 L 133.043 308.631 M 133.043 308.631 L 134.609 306.311 M 134.609 306.311 L 136.174 304.006 M 136.174 304.006 L 137.739 301.716 M 137.739 301.716 L 139.304 299.441 M 139.304 299.441 L 140.87 297.181 M 140.87 297.181 L 142.435 294.936 M 142.435 294.936 L 144 292.705 M 144 292.705 L 145.565 290.49 M 145.565 290.49 L 147.13 288.29 M 147.13 288.29 L 148.696 286.105 M 148.696 286.105 L 150.261 283.935 M 150.261 283.935 L 151.826 281.78 M 151.826 281.78 L 153.391 279.639 M 153.391 279.639 L 154.957 277.514 M 154.957 277.514 L 156.522 275.404 M 156.522 275.404 L 158.087 273.308 M 158.087 273.308 L 159.652 271.228 M 159.652 271.228 L 161.217 269.163 M 161.217 269.163 L 162.783 267.112 M 162.783 267.112 L 164.348 265.077 M 164.348 265.077 L 165.913 263.056 M 165.913 263.056 L 167.478 261.051 M 167.478 261.051 L 169.043 259.06 M 169.043 259.06 L 170.609 257.085 M 170.609 257.085 L 172.174 255.124 M 172.174 255.124 L 173.739 253.178 M 173.739 253.178 L 175.304 251.248 M 175.304 251.248 L 176.87 249.332 M 176.87 249.332 L 178.435 247.431 M 178.435 247.431 L 180 245.545 M 180 245.545 L 181.565 243.675 M 181.565 243.675 L 183.13 241.819 M 183.13 241.819 L 184.696 239.978 M 184.696 239.978 L 186.261 238.152 M 186.261 238.152 L 187.826 236.341 M 187.826 236.341 L 189.391 234.545 M 189.391 234.545 L 190.957 232.764 M 190.957 232.764 L 192.522 230.998 M 192.522 230.998 L 194.087 229.247 M 194.087 229.247 L 195.652 227.511 M 195.652 227.511 L 197.217 225.79 M 197.217 225.79 L 198.783 224.084 M 198.783 224.084 L 200.348 222.393 M 200.348 222.393 L 201.913 220.717 M 201.913 220.717 L 203.478 219.056 M 203.478 219.056 L 205.043 217.41 M 205.043 217.41 L 206.609 215.778 M 206.609 215.778 L 208.174 214.162 M 208.174 214.162 L 209.739 212.561 M 209.739 212.561 L 211.304 210.975 M 211.304 210.975 L 212.87 209.403 M 212.87 209.403 L 214.435 207.847 M 214.435 207.847 L 216 206.305 M 216 206.305 L 217.565 204.779 M 217.565 204.779 L 219.13 203.268 M 219.13 203.268 L 220.696 201.771 M 220.696 201.771 L 222.261 200.29 M 222.261 200.29 L 223.826 198.823 M 223.826 198.823 L 225.391 197.371 M 225.391 197.371 L 226.957 195.935 M 226.957 195.935 L 228.522 194.513 M 228.522 194.513 L 230.087 193.107 M 230.087 193.107 L 231.652 191.715 M 231.652 191.715 L 233.217 190.338 M 233.217 190.338 L 234.783 188.976 M 234.783 188.976 L 236.348 187.63 M 236.348 187.63 L 237.913 186.298 M 237.913 186.298 L 239.478 184.981 M 239.478 184.981 L 241.043 183.679 M 241.043 183.679 L 242.609 182.392 M 242.609 182.392 L 244.174 181.12 M 244.174 181.12 L 245.739 179.863 M 245.739 179.863 L 247.304 178.622 M 247.304 178.622 L 248.87 177.395 M 248.87 177.395 L 250.435 176.183 M 250.435 176.183 L 252 174.985 M 252 174.985 L 253.565 173.803 M 253.565 173.803 L 255.13 172.636 M 255.13 172.636 L 256.696 171.484 M 256.696 171.484 L 258.261 170.347 M 258.261 170.347 L 259.826 169.225 M 259.826 169.225 L 261.391 168.118 M 261.391 168.118 L 262.957 167.025 M 262.957 167.025 L 264.522 165.948 M 264.522 165.948 L 266.087 164.886 M 266.087 164.886 L 267.652 163.838 M 267.652 163.838 L 269.217 162.806 M 269.217 162.806 L 270.783 161.789 M 270.783 161.789 L 272.348 160.786 M 272.348 160.786 L 273.913 159.799 M 273.913 159.799 L 275.478 158.826 M 275.478 158.826 L 277.043 157.869 M 277.043 157.869 L 278.609 156.926 M 278.609 156.926 L 280.174 155.999 M 280.174 155.999 L 281.739 155.086 M 281.739 155.086 L 283.304 154.188 M 283.304 154.188 L 284.87 153.306 M 284.87 153.306 L 286.435 152.438 M 286.435 152.438 L 288 151.585 M 288 151.585 L 289.565 150.748 M 289.565 150.748 L 291.13 149.925 M 291.13 149.925 L 292.696 149.117 M 292.696 149.117 L 294.261 148.324 M 294.261 148.324 L 295.826 147.547 M 295.826 147.547 L 297.391 146.784 M 297.391 146.784 L 298.957 146.036 M 298.957 146.036 L 300.522 145.303 M 300.522 145.303 L 302.087 144.585 M 302.087 144.585 L 303.652 143.882 M 303.652 143.882 L 305.217 143.194 M 305.217 143.194 L 306.783 142.521 M 306.783 142.521 L 308.348 141.863 M 308.348 141.863 L 309.913 141.22 M 309.913 141.22 L 311.478 140.592 M 311.478 140.592 L 313.043 139.978 M 313.043 139.978 L 314.609 139.38 M 314.609 139.38 L 316.174 138.797 M 316.174 138.797 L 317.739 138.229 M 317.739 138.229 L 319.304 137.675 M 319.304 137.675 L 320.87 137.137 M 320.87 137.137 L 322.435 136.614 M 322.435 136.614 L 324 136.105 M 324 136.105 L 325.565 135.612 M 325.565 135.612 L 327.13 135.134 M 327.13 135.134 L 328.696 134.67 M 328.696 134.67 L 330.261 134.222 M 330.261 134.222 L 331.826 133.788 M 331.826 133.788 L 333.391 133.37 M 333.391 133.37 L 334.957 132.966 M 334.957 132.966 L 336.522 132.578 M 336.522 132.578 L 338.087 132.204 M 338.087 132.204 L 339.652 131.845 M 339.652 131.845 L 341.217 131.502 M 341.217 131.502 L 342.783 131.173 M 342.783 131.173 L 344.348 130.859 M 344.348 130.859 L 345.913 130.561 M 345.913 130.561 L 347.478 130.277 M 347.478 130.277 L 349.043 130.008 M 349.043 130.008 L 350.609 129.754 M 350.609 129.754 L 352.174 129.515 M 352.174 129.515 L 353.739 129.291 M 353.739 129.291 L 355.304 129.082 M 355.304 129.082 L 356.87 128.888 M 356.87 128.888 L 358.435 128.709 M 358.435 128.709 L 360 128.545 M 360 128.545 L 361.565 128.396 M 361.565 128.396 L 363.13 128.262 M 363.13 128.262 L 364.696 128.143 M 364.696 128.143 L 366.261 128.039 M 366.261 128.039 L 367.826 127.95 M 367.826 127.95 L 369.391 127.876 M 369.391 127.876 L 370.957 127.817 M 370.957 127.817 L 372.522 127.772 M 372.522 127.772 L 374.087 127.743 M 374.087 127.743 L 375.652 127.729 M 375.652 127.729 L 377.217 127.729 M 377.217 127.729 L 378.783 127.745 M 378.783 127.745 L 380.348 127.776 M 380.348 127.776 L 381.913 127.821 M 381.913 127.821 L 383.478 127.882 M 383.478 127.882 L 385.043 127.957 M 385.043 127.957 L 386.609 128.048 M 386.609 128.048 L 388.174 128.153 M 388.174 128.153 L 389.739 128.274 M 389.739 128.274 L 391.304 128.409 M 391.304 128.409 L 392.87 128.56 M 392.87 128.56 L 394.435 128.725 M 394.435 128.725 L 396 128.905 M 396 128.905 L 397.565 129.101 M 397.565 129.101 L 399.13 129.311 M 399.13 129.311 L 400.696 129.536 M 400.696 129.536 L 402.261 129.777 M 402.261 129.777 L 403.826 130.032 M 403.826 130.032 L 405.391 130.302 M 405.391 130.302 L 406.957 130.587 M 406.957 130.587 L 408.522 130.887 M 408.522 130.887 L 410.087 131.202 M 410.087 131.202 L 411.652 131.532 M 411.652 131.532 L 413.217 131.877 M 413.217 131.877 L 414.783 132.237 M 414.783 132.237 L 416.348 132.612 M 416.348 132.612 L 417.913 133.002 M 417.913 133.002 L 419.478 133.407 M 419.478 133.407 L 421.043 133.827 M 421.043 133.827 L 422.609 134.262 M 422.609 134.262 L 424.174 134.712 M 424.174 134.712 L 425.739 135.177 M 425.739 135.177 L 427.304 135.656 M 427.304 135.656 L 428.87 136.151 M 428.87 136.151 L 430.435 136.661 M 430.435 136.661 L 432 137.185 M 432 137.185 L 433.565 137.725 M 433.565 137.725 L 435.13 138.28 M 435.13 138.28 L 436.696 138.849 M 436.696 138.849 L 438.261 139.434 M 438.261 139.434 L 439.826 140.033 M 439.826 140.033 L 441.391 140.648 M 441.391 140.648 L 442.957 141.277 M 442.957 141.277 L 444.522 141.922 M 444.522 141.922 L 446.087 142.581 M 446.087 142.581 L 447.652 143.256 M 447.652 143.256 L 449.217 143.945 M 449.217 143.945 L 450.783 144.649 M 450.783 144.649 L 452.348 145.369 M 452.348 145.369 L 453.913 146.103 M 453.913 146.103 L 455.478 146.852 M 455.478 146.852 L 457.043 147.617 M 457.043 147.617 L 458.609 148.396 M 458.609 148.396 L 460.174 149.19 M 460.174 149.19 L 461.739 149.999 M 461.739 149.999 L 463.304 150.823 M 463.304 150.823 L 464.87 151.662 M 464.87 151.662 L 466.435 152.516 M 466.435 152.516 L 468 153.385 M 468 153.385 L 469.565 154.269 M 469.565 154.269 L 471.13 155.168 M 471.13 155.168 L 472.696 156.082 M 472.696 156.082 L 474.261 157.011 M 474.261 157.011 L 475.826 157.955 M 475.826 157.955 L 477.391 158.914 M 477.391 158.914 L 478.957 159.888 M 478.957 159.888 L 480.522 160.877 M 480.522 160.877 L 482.087 161.881 M 482.087 161.881 L 483.652 162.899 M 483.652 162.899 L 485.217 163.933 M 485.217 163.933 L 486.783 164.982 M 486.783 164.982 L 488.348 166.045 M 488.348 166.045 L 489.913 167.124 M 489.913 167.124 L 491.478 168.218 M 491.478 168.218 L 493.043 169.326 M 493.043 169.326 L 494.609 170.45 M 494.609 170.45 L 496.174 171.588 M 496.174 171.588 L 497.739 172.742 M 497.739 172.742 L 499.304 173.91 M 499.304 173.91 L 500.87 175.094 M 500.87 175.094 L 502.435 176.292 M 502.435 176.292 L 504 177.505 M 504 177.505 L 505.565 178.734 M 505.565 178.734 L 507.13 179.977 M 507.13 179.977 L 508.696 181.235 M 508.696 181.235 L 510.261 182.509 M 510.261 182.509 L 511.826 183.797 M 511.826 183.797 L 513.391 185.1 M 513.391 185.1 L 514.957 186.418 M 514.957 186.418 L 516.522 187.752 M 516.522 187.752 L 518.087 189.1 M 518.087 189.1 L 519.652 190.463 M 519.652 190.463 L 521.217 191.841 M 521.217 191.841 L 522.783 193.234 M 522.783 193.234 L 524.348 194.642 M 524.348 194.642 L 525.913 196.065 M 525.913 196.065 L 527.478 197.503 M 527.478 197.503 L 529.043 198.956 M 529.043 198.956 L 530.609 200.424 M 530.609 200.424 L 532.174 201.907 M 532.174 201.907 L 533.739 203.404 M 533.739 203.404 L 535.304 204.917 M 535.304 204.917 L 536.87 206.445 M 536.87 206.445 L 538.435 207.988 M 538.435 207.988 L 540 209.545 M 540 209.545 L 541.565 211.118 M 541.565 211.118 L 543.13 212.706 M 543.13 212.706 L 544.696 214.308 M 544.696 214.308 L 546.261 215.926 M 546.261 215.926 L 547.826 217.559 M 547.826 217.559 L 549.391 219.206 M 549.391 219.206 L 550.957 220.869 M 550.957 220.869 L 552.522 222.546 M 552.522 222.546 L 554.087 224.239 M 554.087 224.239 L 555.652 225.946 M 555.652 225.946 L 557.217 227.669 M 557.217 227.669 L 558.783 229.406 M 558.783 229.406 L 560.348 231.158 M 560.348 231.158 L 561.913 232.926 M 561.913 232.926 L 563.478 234.708 M 563.478 234.708 L 565.043 236.505 M 565.043 236.505 L 566.609 238.318 M 566.609 238.318 L 568.174 240.145 M 568.174 240.145 L 569.739 241.987 M 569.739 241.987 L 571.304 243.844 M 571.304 243.844 L 572.87 245.716 M 572.87 245.716 L 574.435 247.603 M 574.435 247.603 L 576 249.505 M 576 249.505 L 577.565 251.423 M 577.565 251.423 L 579.13 253.355 M 579.13 253.355 L 580.696 255.302 M 580.696 255.302 L 582.261 257.263 M 582.261 257.263 L 583.826 259.24 M 583.826 259.24 L 585.391 261.232 M 585.391 261.232 L 586.957 263.239 M 586.957 263.239 L 588.522 265.261 M 588.522 265.261 L 590.087 267.298 M 590.087 267.298 L 591.652 269.35 M 591.652 269.35 L 593.217 271.416 M 593.217 271.416 L 594.783 273.498 M 594.783 273.498 L 596.348 275.595 M 596.348 275.595 L 597.913 277.707 M 597.913 277.707 L 599.478 279.833 M 599.478 279.833 L 601.043 281.975 M 601.043 281.975 L 602.609 284.131 M 602.609 284.131 L 604.174 286.303 M 604.174 286.303 L 605.739 288.49 M 605.739 288.49 L 607.304 290.691 M 607.304 290.691 L 608.87 292.908 M 608.87 292.908 L 610.435 295.139 M 610.435 295.139 L 612 297.385 M 612 297.385 L 613.565 299.647 M 613.565 299.647 L 615.13 301.923 M 615.13 301.923 L 616.696 304.215 M 616.696 304.215 L 618.261 306.521 M 618.261 306.521 L 619.826 308.842 M 619.826 308.842 L 621.391 311.178 M 621.391 311.178 L 622.957 313.53 M 622.957 313.53 L 624.522 315.896 M 624.522 315.896 L 626.087 318.277 M 626.087 318.277 L 627.652 320.673 M 627.652 320.673 L 629.217 323.084 M 629.217 323.084 L 630.783 325.51 M 630.783 325.51 L 632.348 327.951 M 632.348 327.951 L 633.913 330.407 M 633.913 330.407 L 635.478 332.878 M 635.478 332.878 L 637.043 335.364 M 637.043 335.364 L 638.609 337.865 M 638.609 337.865 L 640.174 340.381 M 640.174 340.381 L 641.739 342.912 M 641.739 342.912 L 643.304 345.458 M 643.304 345.458 L 644.87 348.019 M 644.87 348.019 L 646.435 350.595 M 646.435 350.595 L 648 353.185 M 648 353.185 L 649.565 355.791 M 649.565 355.791 L 651.13 358.412 M 651.13 358.412 L 652.696 361.048 M 652.696 361.048 L 654.261 363.698 M 654.261 363.698 L 655.826 366.364 M 655.826 366.364 L 657.391 369.045 M 657.391 369.045 L 658.957 371.74 M 658.957 371.74 L 660.522 374.451 M 660.522 374.451 L 662.087 377.176 M 662.087 377.176 L 663.652 379.917 M 663.652 379.917 L 665.217 382.672 M 665.217 382.672 L 666.783 385.443 M 666.783 385.443 L 668.348 388.228 M 668.348 388.228 L 669.913 391.028 M 669.913 391.028 L 671.478 393.844 M 671.478 393.844 L 673.043 396.674 M 673.043 396.674 L 674.609 399.519 M 674.609 399.519 L 676.174 402.38 M 676.174 402.38 L 677.739 405.255 M 677.739 405.255 L 679.304 408.145 M 679.304 408.145 L 680.87 411.05 M 680.87 411.05 L 682.435 413.97 M 682.435 413.97 L 684 416.905 M 684 416.905 L 685.565 419.856 M 685.565 419.856 L 687.13 422.821 M 687.13 422.821 L 688.696 425.801 M 688.696 425.801 L 690.261 428.796 M 690.261 428.796 L 691.826 431.806 M 691.826 431.806 L 693.391 434.831 M 693.391 434.831 L 694.957 437.871 M 694.957 437.871 L 696.522 440.925 M 696.522 440.925 L 698.087 443.995 M 698.087 443.995 L 699.652 447.08 M 699.652 447.08 L 701.217 450.18 M 701.217 450.18 L 702.783 453.295 M 702.783 453.295 L 704.348 456.424 M 704.348 456.424 L 705.913 459.569 M 705.913 459.569 L 706.126 460" fill="none" stroke="#111111" stroke-width="2.4"/><path d="M 442.727 0 L 0 442.727" fill="none" fill-opacity="0" stroke="#111111" stroke-width="2.4"/><path d="M 0 311.818 L 720 311.818" fill="none" fill-opacity="0" stroke="#111111" stroke-width="1.8" stroke-dasharray="7 5"/><circle cx="294.545" cy="148.182" r="2.4" fill="#111111"/><circle cx="130.909" cy="311.818" r="2.4" fill="#111111"/><circle cx="294.545" cy="311.818" r="2.4" fill="#111111"/><circle cx="130.909" cy="311.818" r="2.4" fill="#111111"/><circle cx="621.818" cy="311.818" r="2.4" fill="#111111"/><circle cx="130.909" cy="311.818" r="2.4" fill="#111111"/><text x="302.545" y="145.222" text-anchor="middle" font-size="22" font-family="Times New Roman, Liberation Serif, Noto Serif CJK SC, serif" font-style="normal" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"><tspan font-style="italic">A</tspan>(0,1)</text><text x="138.909" y="308.858" text-anchor="middle" font-size="22" font-family="Times New Roman, Liberation Serif, Noto Serif CJK SC, serif" font-style="normal" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"><tspan font-style="italic">B</tspan>(-1,0)</text><text x="302.545" y="308.858" text-anchor="middle" font-size="22" font-family="Times New Roman, Liberation Serif, Noto Serif CJK SC, serif" font-style="normal" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"><tspan font-style="italic">H</tspan>(0,<tspan font-style="italic">t</tspan>)</text><text x="138.909" y="308.858" text-anchor="middle" font-size="22" font-family="Times New Roman, Liberation Serif, Noto Serif CJK SC, serif" font-style="italic" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round">D</text><text x="629.818" y="308.858" text-anchor="middle" font-size="22" font-family="Times New Roman, Liberation Serif, Noto Serif CJK SC, serif" font-style="italic" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round">E</text><text x="138.909" y="308.858" text-anchor="middle" font-size="22" font-family="Times New Roman, Liberation Serif, Noto Serif CJK SC, serif" font-style="italic" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round">F</text></g></svg></template></div>
+<div class="gw-controls"><button class="gw-btn gw-play" id="gw-play" type="button">播放演示</button>
+<button class="gw-btn gw-reset" id="gw-reset" type="button">重置</button>
+<input class="gw-slider" id="gw-range" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="配方参数滑块">
+<span class="gw-value" id="gw-value"></span></div>
+<script>
+(function(){
+  /* Q16 配方运行时：几何从场景模型计算，画面照认可说明图 3；rAF 连续不切帧。 */
+  var cfg={"kind":"function-intersections","param":"t","min":0.0,"max":1.0,"step":0.01,"durationMs":3200,"initial":0.5,"model":{"a":-0.5,"b":0.5,"c":1.0,"A":[0.0,1.0],"B":[-1.0,0.0],"lineM":1.0,"lineB":1.0,"sumX12":1.0,"x3Const":-1.0,"sumConst":-1.5},"notes":["x_1+x_2=-\\frac{b}{a}=1","x_3=t-1","a(x_1+x_2)+x_3=t-1.5"],"style":{"axisColor":"#333333","parabolaColor":"#ea8b3b","lineColor":"#3b82f6","hlineColor":"#9aa2b1","hColor":"#e06878","deColor":"#16a34a","fColor":"#8b5cf6","labelColor":"#333333","smallColor":"#626674","plotX0":32.0,"plotX1":566.0,"plotY0":274.0,"plotY1":28.0,"xMin":-1.8,"xMax":2.6,"yMin":-0.5,"yMax":1.5,"labelSize":12.5,"pointRadius":5.5},"geom":{"plotX0":32.0,"plotX1":566.0,"plotY0":274.0,"plotY1":28.0,"xMin":-1.8,"xMax":2.6,"yMin":-0.5,"yMax":1.5}};
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){if(attrs[k]!==''&&attrs[k]!=null)n.setAttribute(k,String(attrs[k]));}
+    parent.appendChild(n); return n;
+  }
+  function fmt(x,d){d=d==null?2:d;return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);}
+  var st=cfg.style, g=cfg.geom, M=cfg.model;
+  var staticG=document.getElementById('gw-q16-static');
+  var dynG=document.getElementById('gw-q16-dynamic');
+  var noteG=document.getElementById('gw-q16-notes');
+  var valueEl=document.getElementById('gw-value'), playBtn=document.getElementById('gw-play');
+  var resetBtn=document.getElementById('gw-reset'), range=document.getElementById('gw-range');
+  function px(x){return g.plotX0+(x-g.xMin)/(g.xMax-g.xMin)*(g.plotX1-g.plotX0);}
+  function py(y){return g.plotY0-(y-g.yMin)/(g.yMax-g.yMin)*(g.plotY0-g.plotY1);}
+  /* 坐标轴 + 刻度（刻度可选，整数位） */
+  function axes(){
+    el('line',{x1:g.plotX0-6,y1:py(0),x2:g.plotX1+10,y2:py(0),stroke:st.axisColor,'stroke-width':1.4},staticG);
+    el('line',{x1:px(0),y1:g.plotY1-10,x2:px(0),y2:g.plotY0+8,stroke:st.axisColor,'stroke-width':1.4},staticG);
+    el('polygon',{points:(g.plotX1+12)+','+py(0)+' '+(g.plotX1+4)+','+(py(0)-4)+' '+(g.plotX1+4)+','+(py(0)+4),fill:st.axisColor},staticG);
+    el('polygon',{points:px(0)+','+(g.plotY1-13)+' '+(px(0)-4)+','+(g.plotY1-4)+' '+(px(0)+4)+','+(g.plotY1-4),fill:st.axisColor},staticG);
+    for(var x=Math.ceil(g.xMin);x<=g.xMax;x++){
+      if(Math.abs(x)<1e-9)continue;
+      var X=px(x),Y=py(0);
+      el('line',{x1:X,y1:Y-4,x2:X,y2:Y+4,stroke:st.axisColor,'stroke-width':1},staticG);
+      var tx=el('text',{x:X,y:Y+18,'text-anchor':'middle','class':'gw-math gw-small','font-size':12,fill:st.smallColor},staticG);
+      tx.textContent=String(x);
+    }
+    for(var y=Math.ceil(g.yMin);y<=g.yMax;y++){
+      if(Math.abs(y)<1e-9)continue;
+      var Y=py(y),X=px(0);
+      el('line',{x1:X-4,y1:Y,x2:X+4,y2:Y,stroke:st.axisColor,'stroke-width':1},staticG);
+      var ty=el('text',{x:X-10,y:Y+4,'text-anchor':'end','class':'gw-math gw-small','font-size':12,fill:st.smallColor},staticG);
+      ty.textContent=String(y);
+    }
+    var lx=el('text',{x:g.plotX1+8,y:py(0)+20,'class':'gw-sym','font-size':14,fill:st.labelColor},staticG);
+    lx.textContent='x';
+    var ly=el('text',{x:px(0)+10,y:g.plotY1-8,'class':'gw-sym','font-size':14,fill:st.labelColor},staticG);
+    ly.textContent='y';
+    var lo=el('text',{x:px(0)-14,y:py(0)+17,'class':'gw-sym','font-size':12,fill:st.labelColor},staticG);
+    lo.textContent='O';
+  }
+  function clippedPath(fn,color,width){
+    var d='',pen=false;
+    for(var x=g.xMin;x<=g.xMax+1e-9;x+=0.02){
+      var y=fn(x), Y=py(y);
+      var inside=y>=g.yMin-0.08&&y<=g.yMax+0.08;
+      if(inside){
+        d+=(pen?' L':' M')+fmt(px(x),2)+','+fmt(Y,2); pen=true;
+      }else pen=false;
+    }
+    el('path',{d:d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round'},staticG);
+  }
+  function curves(){
+    clippedPath(function(x){return M.a*x*x+M.b*x+M.c;},st.parabolaColor,2.8);
+    clippedPath(function(x){return M.lineM*x+M.lineB;},st.lineColor,2.4);
+    var pf=el('text',{x:px(0.95),y:py(M.a*0.95*0.95+M.b*0.95+M.c)-12,'class':'gw-math gw-small','font-size':12,fill:st.parabolaColor},staticG);
+    pf.textContent='y=-0.5x²+0.5x+1';
+  }
+  /* LaTeX 子集渲染：\frac 上下分式 + 下标，源码不放裸斜杠。 */
+  function measure(parent,s,size){var t=el('text',{x:-999,y:-999,'font-size':size,'class':'gw-math'},parent);t.textContent=s;var w=t.getComputedTextLength();parent.removeChild(t);return w;}
+  function parseTex(tex){
+    var out=[],i=0;
+    while(i<tex.length){
+      if(tex.substr(i,5)==='\\frac'){
+        i+=5;
+        var parts=[];
+        for(var k=0;k<2;k++){
+          if(tex[i]!=='{')break;
+          var j=i+1,depth=1;
+          while(j<tex.length&&depth>0){if(tex[j]==='{')depth++;if(tex[j]==='}')depth--;j++;}
+          parts.push(tex.slice(i+1,j-1));i=j;
+        }
+        if(parts.length===2){out.push({t:'frac',n:parts[0],d:parts[1]});continue;}
+      }
+      if(/[A-Za-z]/.test(tex[i])&&tex[i+1]==='_'){
+        var j=i+2;while(j<tex.length&&/\d/.test(tex[j]))j++;
+        out.push({t:'sub',base:tex[i],sub:tex.slice(i+2,j)});i=j;continue;
+      }
+      var j=i+1;
+      while(j<tex.length&&tex[j]!=='_'&&tex.substr(j,5)!=='\\frac')j++;
+      out.push({t:'text',s:tex.slice(i,j)});i=j;
+    }
+    return out;
+  }
+  function texRow(parent,x,y,tex,size){
+    size=size||18;
+    var grow=el('g',{},parent);
+    var row=el('text',{'class':'gw-math gw-note','font-size':size},grow);
+    var cursor=x;
+    function span(s,sx,sy,fs){
+      var t=el('tspan',{x:sx,y:sy,'font-size':fs||size},row);t.textContent=s;return t;
+    }
+    parseTex(tex).forEach(function(tok){
+      if(tok.t==='text'){
+        var t=span(tok.s,cursor,y);cursor+=t.getComputedTextLength();
+      }else if(tok.t==='sub'){
+        var base=span(tok.base,cursor,y);
+        var sub=span(tok.sub,cursor+base.getComputedTextLength()+1,y+6,Math.round(size*0.72));
+        cursor+=base.getComputedTextLength()+sub.getComputedTextLength()+2;
+      }else if(tok.t==='frac'){
+        var nw=measure(grow,tok.n,size-4),dw=measure(grow,tok.d,size-4);
+        var w=Math.max(nw,dw)+6,cx=cursor+w/2;
+        span(tok.n,cx-w/2+3,y-7,size-4);
+        span(tok.d,cx-dw/2,y+11,size-4);
+        el('line',{x1:cursor,y1:y+2,x2:cursor+w,y2:y+2,stroke:'#333333','stroke-width':1},grow);
+        cursor+=w+4;
+      }
+    });
+    return {row:row,cursor:cursor,y:y,grow:grow};
+  }
+  function noteValue(info,text){
+    var t=el('tspan',{x:info.cursor+2,y:info.y,'font-size':18},info.row);
+    t.textContent=text;return t;
+  }
+  var noteHeads=cfg.notes||[];
+  var noteTitle=el('text',{x:598,y:42,'class':'gw-cn','font-size':16,fill:st.labelColor},noteG);
+  noteTitle.textContent='韦达定理 · 整体代入';
+  var row0=texRow(noteG,598,80,noteHeads[0]||'x_1+x_2=-\\frac{b}{a}=1',18);
+  var row1=texRow(noteG,598,132,noteHeads[1]||'x_3=t-1',18);
+  var row2=texRow(noteG,598,184,noteHeads[2]||'a(x_1+x_2)+x_3=t-1.5',18);
+  var val1=noteValue(row1,''),val2=noteValue(row2,'');
+  var hint=el('text',{x:598,y:240,'class':'gw-cn','font-size':13,fill:st.smallColor},noteG);
+  hint.textContent='D、E 在抛物线上；F 在直线 AB 上';
+  var hint2=el('text',{x:598,y:264,'class':'gw-cn','font-size':13,fill:st.smallColor},noteG);
+  hint2.textContent='t 变化时，三交点横坐标同步更新';
+  /* 标签互避：估算文字包围盒，逐个候选位选重叠惩罚最小的（G17-4 同思路）。 */
+  function estW(s){var w=0;for(var i=0;i<s.length;i++){w+=/[\u4e00-\u9fff]/.test(s[i])?13:7.4;}return w;}
+  function overlap(a,b){var ox=Math.min(a[2],b[2])-Math.max(a[0],b[0]);var oy=Math.min(a[3],b[3])-Math.max(a[1],b[1]);return ox>0&&oy>0?ox*oy:0;}
+  function placeLabels(labels,points){
+    var placed=[];
+    labels.forEach(function(L){
+      var best=null;
+      L.prefs.forEach(function(c){
+        var x=L.x+c[0],y=L.y+c[1],w=estW(L.text);
+        var box=[x,y-15,x+w,y+5],pen=0;
+        placed.forEach(function(p){pen+=overlap(box,p)*2;});
+        points.forEach(function(p){
+          if(p.n===L.n)return;
+          var pb=[p.x-6,p.y-6,p.x+6,p.y+6];pen+=overlap(box,pb);
+        });
+        if(box[0]<g.plotX0-4||box[2]>g.plotX1+30||box[1]<g.plotY1-8||box[3]>g.plotY0+26)pen+=100000;
+        if(!best||pen<best.pen)best={x:x,y:y,box:box,pen:pen};
+      });
+      var t=el('text',{x:best.x,y:best.y,'class':'gw-sym','font-size':st.labelSize,fill:L.color||st.labelColor},dynG);
+      t.textContent=L.text;placed.push(best.box);
+    });
+  }
+  function render(){
+    var t=v;
+    var disc=M.b*M.b-4*M.a*(M.c-t);
+    var sq=Math.sqrt(Math.max(0,disc));
+    var r1=(-M.b-sq)/(2*M.a),r2=(-M.b+sq)/(2*M.a);
+    var x1=Math.min(r1,r2),x2=Math.max(r1,r2);
+    var x3=(t-M.lineB)/M.lineM;
+    dynG.innerHTML='';
+    var hy=py(t);
+    el('line',{x1:g.plotX0,y1:hy,x2:g.plotX1,y2:hy,stroke:st.hlineColor,'stroke-width':1.5,'stroke-dasharray':'5 4'},dynG);
+    var ht=el('text',{x:g.plotX0-2,y:hy-7,'class':'gw-math','font-size':12,fill:st.hlineColor},dynG);
+    ht.textContent='y=t';
+    var pts=[
+      {n:'A',x:px(M.A[0]),y:py(M.A[1]),c:st.lineColor},
+      {n:'B',x:px(M.B[0]),y:py(M.B[1]),c:st.lineColor},
+      {n:'H',x:px(0),y:hy,c:st.hColor},
+      {n:'D',x:px(x1),y:hy,c:st.deColor},
+      {n:'E',x:px(x2),y:hy,c:st.deColor},
+      {n:'F',x:px(x3),y:hy,c:st.fColor}
+    ];
+    pts.forEach(function(p){el('circle',{cx:p.x,cy:p.y,r:st.pointRadius,fill:p.c},dynG);});
+    placeLabels([
+      {n:'A',text:'A(0,1)',x:pts[0].x,y:pts[0].y,color:st.lineColor,prefs:[[8,-12],[8,18],[-72,-12],[-72,18]]},
+      {n:'B',text:'B(-1,0)',x:pts[1].x,y:pts[1].y,color:st.lineColor,prefs:[[-72,-12],[-72,16],[8,-12],[8,16]]},
+      {n:'H',text:'H(0,'+fmt(t)+')',x:pts[2].x,y:pts[2].y,color:st.hColor,prefs:[[10,18],[10,-14],[-78,18],[-78,-14]]},
+      {n:'D',text:'D(x₁='+fmt(x1)+')',x:pts[3].x,y:pts[3].y,color:st.deColor,prefs:[[-82,-14],[8,-14],[-82,18],[8,18]]},
+      {n:'E',text:'E(x₂='+fmt(x2)+')',x:pts[4].x,y:pts[4].y,color:st.deColor,prefs:[[8,-14],[8,18],[-88,-14],[-88,18]]},
+      {n:'F',text:'F(x₃='+fmt(x3)+')',x:pts[5].x,y:pts[5].y,color:st.fColor,prefs:[[-82,18],[-82,-16],[8,18],[8,-16]]}
+    ],pts);
+    val1.textContent='='+fmt(x3);
+    val2.textContent='='+fmt(M.a*M.sumX12+x3);
+    valueEl.textContent=cfg.param+'='+fmt(t);
+    range.value=String(t);
+  }
+  axes();curves();
+  var raf=null,v=cfg.initial;
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}playBtn.textContent='播放';}
+  var last=performance.now();
+  function tick(now){
+    var dt=(now-last)/1000;last=now;
+    v+=dt*(cfg.max-cfg.min)/(cfg.durationMs/1000);
+    if(v>=cfg.max){v=cfg.max;render();stop();return;}
+    render();raf=requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click',function(){
+    if(raf){stop();return;}
+    playBtn.textContent='暂停';
+    v=parseFloat(range.value);if(v>=cfg.max)v=cfg.min;
+    last=performance.now();raf=requestAnimationFrame(tick);
+  });
+  resetBtn.addEventListener('click',function(){stop();v=cfg.initial;render();});
+  range.addEventListener('input',function(){stop();v=parseFloat(range.value);render();});
+  /* 真渲染钩子：seek(t∈[0,1]) / seekValue(参数值) / URL ?t= 或 ?x= */
+  function seek(t){stop();var q=Number(t);if(!isFinite(q))q=0.5;
+    v=cfg.min+(cfg.max-cfg.min)*Math.max(0,Math.min(1,q));render();}
+  window.geoWidget={
+    play:function(){playBtn.click();},pause:stop,seek:seek,
+    seekValue:function(x){stop();var q=Number(x);if(isFinite(q)){v=Math.max(cfg.min,Math.min(cfg.max,q));render();}},
+    value:function(){return v;}
+  };
+  var qs=new URLSearchParams(location.search);
+  if(qs.has('t')||qs.has('x')){var qv=parseFloat(qs.get('t')||qs.get('x'));if(isFinite(qv))v=Math.max(cfg.min,Math.min(cfg.max,qv));}
+  render();
+})();
+</script></body></html>

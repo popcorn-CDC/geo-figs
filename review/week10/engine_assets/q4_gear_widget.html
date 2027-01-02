@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>齿轮旋转对称：6 齿齿轮旋转 60° 与自身重合</title><style>html,body{margin:0;padding:0;background:#fff;color:#111111}
+body{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:16px;line-height:1.5;padding:10px 18px 14px}
+.gw-step{margin:0 0 10px;font-family:"STSongti-SC-Regular","SimSun",serif;font-size:15px;min-height:1.5em;color:#111111;letter-spacing:.2px}
+.gw-stage{position:relative;width:100%;height:273px;background:#fff;overflow:hidden}
+.gw-stage svg{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff}
+.gw-ref{opacity:.5}
+.gw-controls{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid #e8e8e8}
+/* 控件：圆润克制——细边框、淡灰 hover、黑字白底，无实心蓝、无重阴影 */
+/* fb-004：按钮文字必须横排单行；nowrap + flex-shrink:0 防窄容器把「重置」拆成竖排 */
+.gw-btn{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:14px;line-height:1.4;color:#111111;background:#fff;border:1px solid #c9c9c9;border-radius:6px;padding:6px 16px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background-color .15s ease,border-color .15s ease}
+.gw-btn:hover{background:#f5f5f5;border-color:#9a9a9a}
+.gw-btn:active{background:#ececec}
+.gw-btn:focus-visible{outline:2px solid #111111;outline-offset:2px}
+.gw-play{min-width:66px}
+.gw-reset{min-width:0}
+.gw-slider{flex:1;min-width:80px;height:20px;margin:0;background:transparent;accent-color:#111111;-webkit-appearance:none;appearance:none;cursor:pointer}
+.gw-slider:focus{outline:none}
+.gw-slider::-webkit-slider-runnable-track{height:3px;background:#d8d8d8;border-radius:2px}
+.gw-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:#ffffff;border:2px solid #111111;box-shadow:none;transition:border-color .15s ease}
+.gw-slider::-webkit-slider-thumb:hover{border-color:#4a4a4a}
+.gw-slider::-moz-range-track{height:3px;background:#d8d8d8;border-radius:2px}
+.gw-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#ffffff;border:2px solid #111111;box-shadow:none}
+.gw-value{font-family:"Times New Roman","STIXGeneral",serif;font-size:15px;white-space:nowrap;color:#111111;font-variant-numeric:tabular-nums;min-width:5em;text-align:right;letter-spacing:.2px}
+.gw-status{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:14px;margin-top:8px;min-height:1.3em;color:#111111}
+/* 中文宋体；字母 Times 斜体；数字/括号/+-=/ 关系符 Times 正体 */
+.gw-stage svg text,.gw-stage svg g[data-math-label]{font-family:"Times New Roman","STIXGeneral",serif}
+.gw-stage svg tspan[font-style="italic"]{font-style:italic}
+.gw-stage svg text:not([font-style="italic"]),.gw-stage svg tspan:not([font-style="italic"]){font-style:normal}
+/* fb-006：齿轮分栏里的中文说明走宋体，数字/角度沿用 Times 正体 */
+.gw-gear-svg text.gw-cn{font-family:"STSongti-SC-Regular","SimSun",serif}
+.gw-gear-svg text.gw-small{font-size:13px;fill:#4a4a4a}
+.gw-gear-svg text.gw-note{font-size:14px;fill:#111111}</style></head><body>
+<p class="gw-step" id="gw-step">齿轮旋转对称：6 齿齿轮旋转 60° 与自身重合</p>
+<div class="gw-stage" id="gw-stage" data-gear="1" data-teeth="6" data-duration-ms="3200">
+<svg class="gw-gear-svg" viewBox="0 0 620 260" preserveAspectRatio="xMidYMid meet" aria-label="齿轮旋转演示">
+<g class="gw-ref" id="gw-gear-ref"></g>
+<g id="gw-gear-main"></g>
+<circle cx="300.0" cy="130.0" r="4" fill="#333333"/>
+<g class="gw-gear-notes">
+<text class="gw-cn gw-note" x="470" y="64">旋转角 α = <tspan id="gw-gear-a" class="gw-note">0</tspan>°</text>
+<text class="gw-cn gw-small" x="470" y="92">灰虚线 = 初始齿轮（参照）</text>
+<text class="gw-cn gw-small" x="470" y="116">蓝色 = 旋转后的齿轮</text>
+<text class="gw-cn gw-note" x="470" y="146" id="gw-gear-status" fill="#2f7d5b">✓ 与初始位置重合</text>
+<text class="gw-cn gw-small" x="470" y="168" id="gw-gear-hint"></text>
+<text class="gw-cn gw-small" x="470" y="196">最小重合角 360°÷6 = 60°</text>
+</g></svg>
+<template id="gw-engine-keyframe"><svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460"><title>齿轮旋转对称：6 齿齿轮旋转 60° 与自身重合</title><g stroke-linecap="round" stroke-linejoin="round"><path d="M 360 230 L 536.923 230" fill="none" fill-opacity="0" stroke="#111111" stroke-width="1.4" stroke-dasharray="7 5"/><path d="M 360 230 L 448.462 76.78" fill="none" fill-opacity="0" stroke="#111111" stroke-width="1.4" stroke-dasharray="7 5"/><path d="M 360 230 L 271.538 76.78" fill="none" fill-opacity="0" stroke="#111111" stroke-width="1.4" stroke-dasharray="7 5"/><path d="M 360 230 L 183.077 230" fill="none" fill-opacity="0" stroke="#111111" stroke-width="1.4" stroke-dasharray="7 5"/><path d="M 360 230 L 271.538 383.22" fill="none" fill-opacity="0" stroke="#111111" stroke-width="1.4" stroke-dasharray="7 5"/><path d="M 360 230 L 448.462 383.22" fill="none" fill-opacity="0" stroke="#111111" stroke-width="1.4" stroke-dasharray="7 5"/><circle cx="360" cy="230" r="2.4" fill="#111111"/><text x="368" y="227.04" text-anchor="middle" font-size="22" font-family="Times New Roman, Liberation Serif, Noto Serif CJK SC, serif" font-style="italic" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round">O</text></g></svg></template></div>
+<div class="gw-controls"><button class="gw-btn gw-play" id="gw-play" type="button">播放</button>
+<button class="gw-btn gw-reset" id="gw-reset" type="button">重置</button>
+<input class="gw-slider" id="gw-range" type="range" min="0" max="60" step="0.5" value="0" aria-label="a 参数滑块">
+<span class="gw-value" id="gw-value"></span></div>
+<p class="gw-status" id="gw-status"></p>
+<script>
+(function(){
+  /* 照蒋毅手写原型：polygon 钝齿在运行时绘制，rAF 连续 rotate，不切帧。 */
+  var cfg={"teeth":6,"period":60.0,"r1":41.800000000000004,"r2":76.0,"angleInner":0.22,"angleOuter":0.13,"hubRadius":38.0,"axleRadius":9.0,"center":[300.0,130.0],"fill":"#124e8c","fillOpacity":0.42,"stroke":"#124e8c","strokeWidth":1.5,"refColor":"#9aa0a6","refDash":"4 3","refWidth":1.5,"okColor":"#2f7d5b","badColor":"#c05621","nearLow":0.6,"min":0.0,"max":60.0,"step":0.5,"durationMs":3200,"unit":"°"};
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){if(attrs[k]!==''&&attrs[k]!=null)n.setAttribute(k,String(attrs[k]));}
+    parent.appendChild(n); return n;
+  }
+  function buildGear(parent,ghost){
+    var stroke=ghost?cfg.refColor:cfg.stroke;
+    var fill=ghost?'none':cfg.fill;
+    var dash=ghost?cfg.refDash:'';
+    for(var k=0;k<cfg.teeth;k++){
+      var a=k*2*Math.PI/cfg.teeth;
+      var pts=[[cfg.r1,cfg.angleInner,-1],[cfg.r2,cfg.angleOuter,-1],
+               [cfg.r2,cfg.angleOuter,1],[cfg.r1,cfg.angleInner,1]].map(function(p){
+        var ang=a+p[2]*p[1];
+        return (p[0]*Math.cos(ang)).toFixed(2)+','+(p[0]*Math.sin(ang)).toFixed(2);
+      }).join(' ');
+      el('polygon',{points:pts,fill:fill,'fill-opacity':ghost?0:cfg.fillOpacity,
+        stroke:stroke,'stroke-width':cfg.strokeWidth,'stroke-dasharray':dash},parent);
+    }
+    el('circle',{r:cfg.hubRadius,fill:'#ffffff',stroke:stroke,'stroke-width':'2',
+      'stroke-dasharray':dash},parent);
+    el('circle',{r:cfg.axleRadius,fill:stroke},parent);
+  }
+  var mainG=document.getElementById('gw-gear-main'), refG=document.getElementById('gw-gear-ref');
+  var alphaEl=document.getElementById('gw-gear-a'), statusEl=document.getElementById('gw-gear-status');
+  var hintEl=document.getElementById('gw-gear-hint');
+  var valueEl=document.getElementById('gw-value'), playBtn=document.getElementById('gw-play');
+  var resetBtn=document.getElementById('gw-reset'), range=document.getElementById('gw-range');
+  var cx=cfg.center[0], cy=cfg.center[1];
+  buildGear(refG,true); buildGear(mainG,false);
+  refG.setAttribute('transform','translate('+cx+','+cy+')');
+  var raf=null, v=cfg.min;
+  function fmt(x){return String(parseFloat(x.toFixed(2)));}
+  function render(){
+    mainG.setAttribute('transform','translate('+cx+','+cy+') rotate('+v+')');
+    var shown=fmt(v);
+    alphaEl.textContent=shown;
+    var near=v<cfg.nearLow || v>cfg.period-cfg.nearLow;
+    statusEl.textContent=near?'✓ 与初始位置重合':'✗ 尚未重合';
+    hintEl.textContent=near?'':'（齿轮尖对上了齿隙）';
+    statusEl.setAttribute('fill',near?cfg.okColor:cfg.badColor);
+    valueEl.textContent='α = '+shown+cfg.unit;
+    range.value=String(v);
+  }
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}playBtn.textContent='播放';}
+  function tick(now){
+    var dt=(now-last)/1000; last=now;
+    v+=dt*(cfg.max-cfg.min)/(cfg.durationMs/1000);
+    if(v>=cfg.max){v=cfg.max;render();stop();return;}
+    render(); raf=requestAnimationFrame(tick);
+  }
+  var last=performance.now();
+  playBtn.addEventListener('click',function(){
+    if(raf){stop();return;}
+    playBtn.textContent='暂停';
+    v=parseFloat(range.value); if(v>=cfg.max)v=cfg.min;
+    last=performance.now(); raf=requestAnimationFrame(tick);
+  });
+  resetBtn.addEventListener('click',function(){stop();v=cfg.min;render();});
+  range.addEventListener('input',function(){stop();v=parseFloat(range.value);render();});
+  window.geoWidget={play:function(){playBtn.click();},pause:stop,seek:function(t){
+    stop(); var x=Number(t); if(!isFinite(x))x=0;
+    v=cfg.min+(cfg.max-cfg.min)*Math.max(0,Math.min(1,x)); render();
+  }};
+  render();
+})();
+</script></body></html>

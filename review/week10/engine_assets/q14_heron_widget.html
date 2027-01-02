@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海伦公式：周长 16、一边 6，面积最大的三角形</title><style>html,body{margin:0;padding:0;background:#fff;color:#111111}
+body{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:16px;line-height:1.5;padding:18px 22px 26px}
+.gw-step{margin:0 0 10px;font-family:"STSongti-SC-Regular","SimSun",serif;font-size:15px;min-height:1.5em;color:#111111;letter-spacing:.2px}
+.gw-stage{position:relative;width:100%;height:520px;background:#fff;overflow:hidden}
+.gw-stage svg{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff}
+.gw-ref{opacity:.5}
+.gw-controls{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid #e8e8e8}
+/* 控件：圆润克制——细边框、淡灰 hover、黑字白底，无实心蓝、无重阴影 */
+/* fb-004：按钮文字必须横排单行；nowrap + flex-shrink:0 防窄容器把「重置」拆成竖排 */
+.gw-btn{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:14px;line-height:1.4;color:#111111;background:#fff;border:1px solid #c9c9c9;border-radius:6px;padding:6px 16px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background-color .15s ease,border-color .15s ease}
+.gw-btn:hover{background:#f5f5f5;border-color:#9a9a9a}
+.gw-btn:active{background:#ececec}
+.gw-btn:focus-visible{outline:2px solid #111111;outline-offset:2px}
+.gw-play{min-width:66px}
+.gw-reset{min-width:0}
+.gw-slider{flex:1;min-width:80px;height:20px;margin:0;background:transparent;accent-color:#111111;-webkit-appearance:none;appearance:none;cursor:pointer}
+.gw-slider:focus{outline:none}
+.gw-slider::-webkit-slider-runnable-track{height:3px;background:#d8d8d8;border-radius:2px}
+.gw-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:#ffffff;border:2px solid #111111;box-shadow:none;transition:border-color .15s ease}
+.gw-slider::-webkit-slider-thumb:hover{border-color:#4a4a4a}
+.gw-slider::-moz-range-track{height:3px;background:#d8d8d8;border-radius:2px}
+.gw-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#ffffff;border:2px solid #111111;box-shadow:none}
+.gw-value{font-family:"Times New Roman","STIXGeneral",serif;font-size:15px;white-space:nowrap;color:#111111;font-variant-numeric:tabular-nums;min-width:5em;text-align:right;letter-spacing:.2px}
+.gw-status{font-family:"STSongti-SC-Regular","SimSun",serif;font-size:14px;margin-top:8px;min-height:1.3em;color:#111111}
+/* 中文宋体；字母 Times 斜体；数字/括号/+-=/ 关系符 Times 正体 */
+.gw-stage svg text,.gw-stage svg g[data-math-label]{font-family:"Times New Roman","STIXGeneral",serif}
+.gw-stage svg tspan[font-style="italic"]{font-style:italic}
+.gw-stage svg text:not([font-style="italic"]),.gw-stage svg tspan:not([font-style="italic"]){font-style:normal}
+/* fb-006：齿轮分栏里的中文说明走宋体，数字/角度沿用 Times 正体 */
+.gw-gear-svg text.gw-cn{font-family:"STSongti-SC-Regular","SimSun",serif}
+.gw-gear-svg text.gw-small{font-size:13px;fill:#4a4a4a}
+.gw-gear-svg text.gw-note{font-size:14px;fill:#111111}
+/* 配方层专用：中文宋体 / 字母 Times 斜体 / 数字符号正体，沿用 widget 字体口径 */
+.gw-recipe-stage{position:relative;width:100%;background:#fff;overflow:hidden}
+.gw-recipe-stage svg{display:block;width:100%;height:auto;background:#fff}
+.gw-recipe-stage text.gw-cn{font-family:"STSongti-SC-Regular","SimSun",serif}
+.gw-recipe-stage text.gw-math{font-family:"Times New Roman","STIXGeneral",serif;font-style:normal}
+.gw-recipe-stage text.gw-sym{font-family:"Times New Roman","STIXGeneral",serif;font-style:italic}
+.gw-recipe-stage text.gw-note{font-size:15px;fill:#333333}
+.gw-recipe-stage text.gw-small{font-size:12.5px;fill:#626674}
+</style></head><body>
+<p class="gw-step" id="gw-step">海伦公式：周长 16、一边 6，面积最大的三角形</p>
+<div class="gw-recipe-stage" id="gw-stage" data-recipe="heron-max" data-panels="triangle,parabola,notes" data-duration-ms="3200">
+<svg viewBox="0 0 880 300" preserveAspectRatio="xMidYMid meet" aria-label="海伦公式最值三栏演示">
+<g id="gw-heron-geo"></g>
+<g id="gw-heron-notes">
+<text class="gw-note" x="646" y="66">S² = 144 − 16x²</text>
+<text class="gw-cn gw-small" x="646" y="94">关于 x 的二次函数</text>
+<text class="gw-cn gw-small" x="646" y="118">开口向下 → 顶点取最大值</text>
+<text class="gw-math gw-note" x="646" y="150" id="gw-heron-nums"></text>
+<text class="gw-math gw-note" x="646" y="176" id="gw-heron-s2"></text>
+<text class="gw-math gw-note" x="646" y="202" id="gw-heron-s"></text>
+<text class="gw-cn gw-small" x="646" y="238">顶点处 a=b=5，S 最大</text>
+</g></svg>
+<template id="gw-engine-keyframe"><svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460"><title>海伦公式：周长 16、一边 6，面积最大的三角形</title><g stroke-linecap="round" stroke-linejoin="round"><path d="M 109.091 393.091 L 610.909 393.091" fill="none" fill-opacity="0" stroke="#111111" stroke-width="2.4"/><circle cx="109.091" cy="393.091" r="2.4" fill="#111111"/><circle cx="610.909" cy="393.091" r="2.4" fill="#111111"/><text x="117.091" y="390.131" text-anchor="middle" font-size="22" font-family="Times New Roman, Liberation Serif, Noto Serif CJK SC, serif" font-style="italic" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round">B</text><text x="618.909" y="390.131" text-anchor="middle" font-size="22" font-family="Times New Roman, Liberation Serif, Noto Serif CJK SC, serif" font-style="italic" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round">C</text></g></svg></template></div>
+<div class="gw-controls"><button class="gw-btn gw-play" id="gw-play" type="button">播放演示</button>
+<button class="gw-btn gw-reset" id="gw-reset" type="button">重置</button>
+<input class="gw-slider" id="gw-range" type="range" min="-2" max="2" step="0.05" value="-2" aria-label="配方参数滑块">
+<span class="gw-value" id="gw-value"></span></div>
+<script>
+(function(){
+  /* 画面配方运行时：照手写原型 build.py:357-389 逐项绘制三栏；rAF 连续插值不切帧。 */
+  var cfg={"kind":"heron-max","param":"x","min":-2.0,"max":2.0,"step":0.05,"durationMs":3200,"model":{"base":6.0,"a0":5.0,"b0":5.0,"h0":4.0,"S2_0":144.0},"s2fn":"144-16*x**2","labels":{"a":"a=5-x","b":"b=5+x","S2":"S²=144-16x²","A":"A","base":"BC = 6"},"style":{"triX0":45.0,"triX1":375.0,"triYb":248.0,"triScale":48.0,"axisX0":432.0,"axisX1":600.0,"axisY0":250.0,"axisY1":60.0,"axisCx":516.0,"axisSx":38.0,"uMin":-2.2,"uMax":2.2,"uStep":0.1,"fill":"#eaf3ff","triangleStroke":"#3b82f6","pointColor":"#ea8b3b","axisColor":"#333333","parabolaColor":"#16a34a","cursorColor":"#e06878","labelColor":"#333333","smallColor":"#626674"},"geom":{"triX0":45.0,"triX1":375.0,"triYb":248.0,"triScale":48.0,"axisX0":432.0,"axisX1":600.0,"axisY0":250.0,"axisY1":60.0,"axisCx":516.0,"axisSx":38.0,"uMin":-2.2,"uMax":2.2,"uStep":0.1}};
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){if(attrs[k]!==''&&attrs[k]!=null)n.setAttribute(k,String(attrs[k]));}
+    parent.appendChild(n); return n;
+  }
+  function txt(parent,x,y,s,cls){var t=el('text',{x:x,y:y,'class':cls||'gw-math gw-small'},parent);t.textContent=s;return t;}
+  function head(s){return String(s).split('=')[0];}
+  var geo=document.getElementById('gw-heron-geo');
+  var numsEl=document.getElementById('gw-heron-nums');
+  var s2El=document.getElementById('gw-heron-s2');
+  var sEl=document.getElementById('gw-heron-s');
+  var valueEl=document.getElementById('gw-value'), playBtn=document.getElementById('gw-play');
+  var resetBtn=document.getElementById('gw-reset'), range=document.getElementById('gw-range');
+  var st=cfg.style, g=cfg.geom, L=cfg.labels;
+  var sy=(g.axisY0-g.axisY1)/cfg.model.S2_0;
+  /* 把配方引用的表达式编译成函数（expr 来自场景，如 144-16*x**2）。 */
+  var s2fn;
+  try{s2fn=new Function('x','return ('+cfg.s2fn+')');}
+  catch(e){s2fn=function(x){return cfg.model.S2_0-16*x*x;};}
+  function draw(x){
+    geo.innerHTML='';
+    var a=cfg.model.a0-x, b=cfg.model.b0+x;
+    var S2=Math.max(0,s2fn(x)), S=Math.sqrt(S2);
+    var hx=(b*b-a*a+cfg.model.base*cfg.model.base)/(2*cfg.model.base);
+    var h=Math.sqrt(Math.max(0,b*b-hx*hx));
+    /* 左栏：BC 底边 + 柔蓝填充三角形 + A 橙点 + a/b/BC 实时数值 */
+    el('line',{x1:g.triX0,y1:g.triYb,x2:g.triX1,y2:g.triYb,stroke:st.axisColor,'stroke-width':2},geo);
+    var Ax=g.triX0+hx*g.triScale, Ay=g.triYb-h*g.triScale;
+    el('polygon',{points:g.triX0+','+g.triYb+' '+Ax+','+Ay+' '+g.triX1+','+g.triYb,
+      fill:st.fill,stroke:st.triangleStroke,'stroke-width':2},geo);
+    el('circle',{cx:Ax,cy:Ay,r:5,fill:st.pointColor},geo);
+    txt(geo,g.triX0+55,g.triYb+18,L.base,'gw-math gw-small');
+    txt(geo,(g.triX0+Ax)/2-16,(g.triYb+Ay)/2-6,head(L.b)+'='+b.toFixed(1),'gw-sym gw-small');
+    txt(geo,(Ax+g.triX1)/2-16,(g.triYb+Ay)/2-6,head(L.a)+'='+a.toFixed(1),'gw-sym gw-small');
+    txt(geo,Ax+8,Ay-8,L.A,'gw-sym gw-small');
+    /* 中栏：坐标轴 + S² 抛物线（绿）+ 红点游标随 x 在曲线上移动 */
+    el('line',{x1:g.axisX0,y1:g.axisY0,x2:g.axisX1,y2:g.axisY0,stroke:st.axisColor,'stroke-width':1.2},geo);
+    el('line',{x1:g.axisCx,y1:g.axisY1-8,x2:g.axisCx,y2:g.axisY0+6,stroke:st.axisColor,'stroke-width':1.2},geo);
+    var dpath='';
+    for(var u=g.uMin;u<=g.uMax;u+=g.uStep){
+      var V=Math.max(0,s2fn(u));
+      var X=g.axisCx+u*g.axisSx, Y=g.axisY0-V*sy;
+      dpath+=(dpath?' L':'M')+X.toFixed(2)+','+Y.toFixed(2);
+    }
+    el('path',{d:dpath,fill:'none',stroke:st.parabolaColor,'stroke-width':2.5},geo);
+    var Xp=g.axisCx+x*g.axisSx, Yp=g.axisY0-S2*sy;
+    el('circle',{cx:Xp,cy:Yp,r:5,fill:st.cursorColor},geo);
+    txt(geo,g.axisCx-4,g.axisY0+16,'x','gw-sym gw-small');
+    txt(geo,g.axisX0+2,g.axisY1-4,head(L.S2),'gw-math gw-small');
+    /* 右栏：实时数值行 */
+    numsEl.textContent=cfg.param+'='+x.toFixed(1)+', '+head(L.a)+'='+a.toFixed(1)+', '+head(L.b)+'='+b.toFixed(1);
+    s2El.textContent=head(L.S2)+'='+S2.toFixed(1);
+    sEl.textContent='S='+S.toFixed(2);
+    valueEl.textContent=cfg.param+'='+x.toFixed(1);
+    range.value=String(x);
+  }
+  var raf=null, v=cfg.min;
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}playBtn.textContent='播放';}
+  var last=performance.now();
+  function tick(now){
+    var dt=(now-last)/1000; last=now;
+    v+=dt*(cfg.max-cfg.min)/(cfg.durationMs/1000);
+    if(v>=cfg.max){v=cfg.max;draw(v);stop();return;}
+    draw(v); raf=requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click',function(){
+    if(raf){stop();return;}
+    playBtn.textContent='暂停';
+    v=parseFloat(range.value); if(v>=cfg.max)v=cfg.min;
+    last=performance.now(); raf=requestAnimationFrame(tick);
+  });
+  resetBtn.addEventListener('click',function(){stop();v=cfg.min;draw(v);});
+  range.addEventListener('input',function(){stop();v=parseFloat(range.value);draw(v);});
+  /* 真渲染钩子：seek(t∈[0,1]) 与 URL ?x= 直接定位某一帧（供 Chrome headless 验证） */
+  function seek(t){stop();var q=Number(t);if(!isFinite(q))q=0.5;
+    v=cfg.min+(cfg.max-cfg.min)*Math.max(0,Math.min(1,q));draw(v);}
+  window.geoWidget={
+    play:function(){playBtn.click();}, pause:stop, seek:seek,
+    seekValue:function(x){stop();var q=Number(x);if(isFinite(q)){v=Math.max(cfg.min,Math.min(cfg.max,q));draw(v);}},
+    value:function(){return v;}
+  };
+  var qs=new URLSearchParams(location.search);
+  if(qs.has('x')){var qx=parseFloat(qs.get('x'));if(isFinite(qx))v=Math.max(cfg.min,Math.min(cfg.max,qx));}
+  draw(v);
+})();
+</script></body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026北京西城初三上期末 28题 关联点 · 圆环本质与关联值 · 三问动图</title><meta name="robots" content="noindex,noarchive"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#fff;color:#111;font-family:"Songti SC","SimSun",serif}
+.wrap{padding:8px 12px 12px;position:relative}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tab{font:inherit;font-size:14.5px;padding:6px 12px;border:1px solid #ccc;background:#fafafa;color:#333;border-radius:7px;cursor:pointer}
+.tab.on{background:#2877B9;color:#fff;border-color:#2877B9}
+.sc{display:none}.sc.on{display:block}
+.gw-step{font-size:14.5px;line-height:1.7;margin:0 0 6px;color:#222}
+.stage{position:relative;width:100%;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:390px}
+.ctrl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.ctrl label{font-size:13.5px;white-space:nowrap}
+.ctrl input[type=range]{width:160px}
+.val{font-family:"Times New Roman",Times,serif;font-size:14px;min-width:5em;display:inline-block;text-align:right}
+.btn{font:inherit;font-size:13.5px;padding:5px 13px;border:1px solid #2877B9;background:#fff;color:#2877B9;border-radius:6px;cursor:pointer}
+.lg{font-size:13.5px;line-height:1.9;color:#333;margin-top:8px;padding:7px 10px;background:#fafbfc;border-left:3px solid #2877B9;border-radius:4px}
+.sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 4px}
+.katex{font-size:1.02em!important}
+.fo{font-family:"Times New Roman",serif;overflow:visible;white-space:nowrap}
+</style></head><body>
+<div style="position:absolute;top:6px;right:10px;font-size:12px;color:#999" id="ver">v1215-xc28-katex</div>
+<div class="wrap">
+<div class="tabs">
+<button class="tab on" data-i="1" type="button">① 圆环本质 · 关联值公式</button>
+<button class="tab" data-i="2" type="button">② $m=0$：$T$ 的横坐标范围</button>
+<button class="tab" data-i="3" type="button">③ 直线塞进圆环：$m$ 的范围</button>
+</div>
+
+<!-- ============ 场景1：圆环本质 ============ -->
+<div class="sc on" id="sc1">
+<p class="gw-step">拖动 $P$，看它离圆心多远时是关联点。<b>绿色圆环</b>就是全部关联点；关联值随 $P$ 远离圆心而变小。圆半径 $R$ 可切换。</p>
+<div class="stage"><svg id="svg1" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="ctrl">
+  <label><i>R</i>：<select id="selR" style="font:inherit;font-size:13.5px"><option value="1">1（第1问）</option><option value="1.7320508075688772" selected>√3（第2问）</option></select></label>
+  <label><i>OP</i> 距离 <i>d</i>=<span class="val" id="v1d">1.60</span></label>
+  <input id="r1d" type="range" min="0" max="2.6" step="0.01" value="1.6">
+  <label>旋转 $MN$ <span class="val" id="v1a">80°</span></label>
+  <input id="r1a" type="range" min="0" max="180" step="1" value="80">
+  <button class="btn" id="p1" type="button">▶ 旋转</button>
+</div>
+<div class="lg">
+<span class="sw" style="background:#222"></span>题目圆 $\odot O$&nbsp;&nbsp;
+<span class="sw" style="background:#11834A"></span>关联点圆环 $\left[\sqrt{R^2-1},\ \sqrt{R^2+1}\right)$&nbsp;&nbsp;
+<span class="sw" style="background:#EA821B"></span>以 $P$ 为中点、长 $2$ 的线段 $MN$&nbsp;&nbsp;
+<span class="sw" style="background:#2877B9"></span>圆截得的两交点 $X,Y$（$XY=$ 关联值）<br>
+关联点判定 $\sqrt{R^2-1}\le d<\sqrt{R^2+1}$；关联值 $=R^2+1-d^2$。最远交点恰落在 $M$ 或 $N$ 时关联值最大（这就是"取等"）。
+</div>
+</div>
+
+<!-- ============ 场景2：m=0 ============ -->
+<div class="sc" id="sc2">
+<p class="gw-step">$R=\sqrt3$、直线 $y=x$。拖动 $T$ 沿直线走，看它何时变成关联点。<b>绿色段</b>=关联点区间，两头空心=取不到。</p>
+<div class="stage"><svg id="svg2" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="ctrl">
+  <label>$T$ 横坐标 $t$=<span class="val" id="v2t">1.00</span></label>
+  <input id="r2t" type="range" min="0.4" max="2" step="0.01" value="1">
+  <button class="btn" id="p2" type="button">▶ 播放</button>
+</div>
+<div class="lg">
+$T(t,t)$，到圆心距离 $d^2=2t^2$。关联点要求 $\sqrt2\le d<2$，即 $2\le 2t^2<4$，故 $1\le t<\sqrt2$。$t=1$ 时关联值 $=4-2=2$（最大）；$t\to\sqrt2$ 时关联值 $\to0$，取不到（相切、非两交点）。
+</div>
+</div>
+
+<!-- ============ 场景3：线段塞进圆环 ============ -->
+<div class="sc" id="sc3">
+<p class="gw-step">$R=\sqrt3$。直线 $y=x+m$（<b>橙色</b>）到圆心距离 $h=\dfrac{m}{\sqrt2}$。拖动 $m$，看能否在直线上放下一根长 $1$ 的线段（<b>紫色</b>），整根落在关联圆环且关联值 $\le1$（即 $\sqrt3\le d<2$）。</p>
+<div class="stage"><svg id="svg3" viewBox="0 0 560 420" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="ctrl">
+  <label>$m$=<span class="val" id="v3m">2.55</span></label>
+  <input id="r3m" type="range" min="2.0" max="3.2" step="0.005" value="2.55">
+  <label>线段沿直线位置 <span class="val" id="v3s">0.00</span></label>
+  <input id="r3s" type="range" min="-1" max="1" step="0.01" value="0">
+  <button class="btn" id="p3" type="button">▶ 播放</button>
+</div>
+<div class="lg">
+关联值 $\le1\iff d\ge\sqrt3$，合并关联点 ⟹ 整根线段须在圆环 $[\sqrt3,\,2)$ 内。线段居中跨垂足时最省空间：最近点（垂足）$d^2=h^2\ge3$，最远点 $d^2=h^2+\tfrac14<4$，故 $3\le h^2<\dfrac{15}{4}$，得 $\sqrt6\le m<\dfrac{\sqrt{30}}{2}$（约 $2.449\sim2.739$）。$h^2<3$ 时直线上的可用段不足 $1$，放不下。
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',CURG=null;
+function el(tag,a,parent){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);(parent||CURG||document.body).appendChild(e);return e;}
+function txt(x,y,s,color,size,anchor){var t=el('text',{x:x,y:y,'font-size':size||13,'font-family':'Times New Roman, serif','text-anchor':anchor||'middle',fill:color||'#222'});t.textContent=s;return t;}
+/* 在 SVG 指定坐标放 KaTeX（foreignObject 包 HTML），随 viewBox 一起缩放 */
+function ktx(x,y,latex,color,size,anchor){
+  var w=240,h=36;
+  var ax = anchor==='start'? x : (anchor==='end'? x-w : x-w/2);
+  var fo=el('foreignObject',{x:ax,y:y-h+4,width:w,height:h},CURG);
+  var d=document.createElementNS('http://www.w3.org/1999/xhtml','div');
+  d.className='fo';
+  d.style.cssText='font-size:'+(size||14)+'px;color:'+(color||'#222')+';text-align:'+(anchor==='start'?'left':anchor==='end'?'right':'center')+';line-height:1.2';
+  d.innerHTML='$'+latex+'$';
+  fo.appendChild(d);
+  if(window.katex){try{katex.render(latex,d,{throwOnError:false,displayMode:false});}catch(e){}}
+  return d;
+}
+function fmt(v,n){var p=Math.pow(10,n||2);return (Math.round(v*p)/p).toFixed(n||2);}
+function grid(g,X,Y,S,xr,yr){for(var x=xr[0];x<=xr[1];x++){el('line',{x1:X+x*S,y1:Y-yr[1]*S,x2:X+x*S,y2:Y+yr[1]*S,stroke:'#eee','stroke-width':1},g);}for(var y=yr[0];y<=yr[1];y++){el('line',{x1:X+xr[0]*S,y1:Y+y*S,x2:X+xr[1]*S,y2:Y+y*S,stroke:'#eee','stroke-width':1},g);}el('line',{x1:X+xr[0]*S,y1:Y,x2:X+xr[1]*S,y2:Y,stroke:'#555','stroke-width':1.4},g);el('line',{x1:X,y1:Y-yr[1]*S,x2:X,y2:Y+yr[1]*S,stroke:'#555','stroke-width':1.4},g);}
+
+/* ---------- 场景1 ---------- */
+var s1=document.getElementById('svg1'),r1d=document.getElementById('r1d'),r1a=document.getElementById('r1a'),v1d=document.getElementById('v1d'),v1a=document.getElementById('v1a'),selR=document.getElementById('selR');
+function d1(){s1.innerHTML='';var X=45,Y=205,S=64,R=parseFloat(selR.value),d=parseFloat(r1d.value),ang=parseFloat(r1a.value)*Math.PI/180;
+ v1d.textContent=fmt(d,2);v1a.textContent=Math.round(ang*180/Math.PI)+'°';
+ var g=el('g',{},s1);CURG=g;grid(g,X,Y,S,[-3.6,3.6],[-2.8,2.8]);
+ function M(p){return [X+p[0]*S,Y-p[1]*S];}
+ var rin=Math.sqrt(Math.max(0,R*R-1)),rout=Math.sqrt(R*R+1);
+ el('circle',{cx:X,cy:Y,r:rout*S,fill:'#11834A','fill-opacity':.10,stroke:'#11834A','stroke-width':2,'stroke-dasharray':'6 5'},g);
+ if(rin>0.01)el('circle',{cx:X,cy:Y,r:rin*S,fill:'#fff',stroke:'#11834A','stroke-width':2,'stroke-dasharray':'6 5'},g);
+ el('circle',{cx:X,cy:Y,r:R*S,fill:'none',stroke:'#222','stroke-width':2},g);
+ ktx(X+50,Y-R*S-4,'R='+(Math.abs(R-1)<0.01?'1':'\\sqrt{3}'),'#222',13,'start');
+ var P=[d,0],ux=Math.cos(ang),uy=Math.sin(ang),Mp=[d+ux,uy],Np=[d-ux,-uy];
+ var pg=M(P);el('circle',{cx:pg[0],cy:pg[1],r:5,fill:'#EA821B',stroke:'#fff','stroke-width':1.5},g);ktx(pg[0],pg[1]+26,'P','#EA821B',15,'middle');
+ var m1=M(Mp),m2=M(Np);el('line',{x1:m1[0],y1:m1[1],x2:m2[0],y2:m2[1],stroke:'#EA821B','stroke-width':3},g);
+ ktx(m1[0]+10,m1[1]-8,'M','#EA821B',14,'start');ktx(m2[0]-10,m2[1]+24,'N','#EA821B',14,'end');
+ var b=2*d*ux,c=d*d-R*R,disc=b*b-4*c;
+ if(disc>0){var t1=(-b-Math.sqrt(disc))/2,t2=(-b+Math.sqrt(disc))/2;
+   if(t1>=-1&&t1<=1&&t2>=-1&&t2<=1){var A=[d+t1*ux,t1*uy],B=[d+t2*ux,t2*uy],ag=M(A),bg=M(B);
+     el('line',{x1:ag[0],y1:ag[1],x2:bg[0],y2:bg[1],stroke:'#2877B9','stroke-width':5},g);
+     el('circle',{cx:ag[0],cy:ag[1],r:4,fill:'#fff',stroke:'#2877B9','stroke-width':2},g);el('circle',{cx:bg[0],cy:bg[1],r:4,fill:'#fff',stroke:'#2877B9','stroke-width':2},g);
+     ktx((ag[0]+bg[0])/2,(ag[1]+bg[1])/2-8,'XY='+fmt(Math.abs(t2-t1),2),'#2877B9',13,'middle');
+   } else {txt(X+250,Y-120,'此方向交点超出线段','#999',12,'start');}
+ }
+ var isA=d>=rin-1e-9&&d<rout-1e-9;
+ ktx(X+250,Y-152, isA?('\\text{关联值}='+fmt(R*R+1-d*d,2)):'\\text{非关联点}', isA?'#11834A':'#999',15,'start');
+}
+r1d.oninput=d1;r1a.oninput=d1;selR.onchange=d1;d1();
+
+/* ---------- 场景2 ---------- */
+var s2=document.getElementById('svg2'),r2t=document.getElementById('r2t'),v2t=document.getElementById('v2t');
+function d2(){s2.innerHTML='';var X=45,Y=205,S=58,R=Math.sqrt(3),t=parseFloat(r2t.value);v2t.textContent=fmt(t,2);
+ var g=el('g',{},s2);CURG=g;grid(g,X,Y,S,[-4,4],[-3.4,3.4]);function M(p){return [X+p[0]*S,Y-p[1]*S];}
+ el('circle',{cx:X,cy:Y,r:R*S,fill:'none',stroke:'#222','stroke-width':2},g);
+ var a=M([-4,-4]),b=M([4,4]);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#222','stroke-width':1.8},g);
+ var p1=M([1,1]),p2=M([Math.SQRT2,Math.SQRT2]);el('line',{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:'#11834A','stroke-width':8,'stroke-opacity':.5},g);
+ el('circle',{cx:p1[0],cy:p1[1],r:5,fill:'#11834A'},g);el('circle',{cx:p2[0],cy:p2[1],r:5,fill:'#fff',stroke:'#11834A','stroke-width':2},g);
+ var tp=M([t,t]),d2v=2*t*t,isA=d2v>=2&&d2v<4;
+ el('circle',{cx:tp[0],cy:tp[1],r:6,fill:isA?'#EA821B':'#999',stroke:'#fff','stroke-width':1.5},g);
+ ktx(tp[0]+12,tp[1]-8,'T('+fmt(t,2)+','+fmt(t,2)+')',isA?'#EA821B':'#999',12,'start');
+ ktx(X+250,Y-152,'d^2=2t^2='+fmt(d2v,2),'#222',14,'start');
+ ktx(X+250,Y-124, isA?('\\text{关联值}='+fmt(4-d2v,2)):'\\text{非关联点}', isA?'#11834A':'#999',14,'start');
+ ktx(p1[0],p1[1]+28,'1','#11834A',13,'middle');ktx(p2[0]+6,p2[1]+28,'\\sqrt{2}','#11834A',13,'start');
+}
+r2t.oninput=d2;d2();
+
+/* ---------- 场景3 ---------- */
+var s3=document.getElementById('svg3'),r3m=document.getElementById('r3m'),r3s=document.getElementById('r3s'),v3m=document.getElementById('v3m'),v3s=document.getElementById('v3s');
+function d3(){s3.innerHTML='';var X=45,Y=215,S=54,R=Math.sqrt(3),m=parseFloat(r3m.value),s0=parseFloat(r3s.value);v3m.textContent=fmt(m,3);v3s.textContent=fmt(s0,2);
+ var g=el('g',{},s3);CURG=g;grid(g,X,Y,S,[-4.4,4.4],[-3.8,3.8]);function M(p){return [X+p[0]*S,Y-p[1]*S];}
+ var rin=Math.sqrt(3),rout=2;
+ el('circle',{cx:X,cy:Y,r:rout*S,fill:'none',stroke:'#222','stroke-width':2},g);
+ el('circle',{cx:X,cy:Y,r:rin*S,fill:'none',stroke:'#11834A','stroke-width':2,'stroke-dasharray':'6 5'},g);
+ el('circle',{cx:X,cy:Y,r:R*S,fill:'none',stroke:'#222','stroke-width':1.4,'stroke-opacity':.5},g);
+ var fx=-m/2,fy=m/2,ux=1/Math.SQRT2,uy=1/Math.SQRT2;
+ var la=M([fx-5*ux,fy-5*uy]),lb=M([fx+5*ux,fy+5*uy]);el('line',{x1:la[0],y1:la[1],x2:lb[0],y2:lb[1],stroke:'#EA821B','stroke-width':2},g);
+ var f=M([fx,fy]);el('circle',{cx:f[0],cy:f[1],r:3.5,fill:'#fff',stroke:'#EA821B','stroke-width':2},g);
+ var E=[fx+(s0-0.5)*ux,fy+(s0-0.5)*uy],F=[fx+(s0+0.5)*ux,fy+(s0+0.5)*uy];
+ var e=M(E),f2=M(F);el('line',{x1:e[0],y1:e[1],x2:f2[0],y2:f2[1],stroke:'#7A36A8','stroke-width':7,'stroke-opacity':.85},g);
+ var h2=m*m/2, ok=true;
+ for(var k=0;k<=20;k++){var ss=s0-0.5+k/20,dd=h2+ss*ss;if(dd<3-1e-9||dd>=4-1e-9){ok=false;break;}}
+ ktx(X+250,Y-168,'h^2=\\dfrac{m^2}{2}='+fmt(h2,3),'#222',14,'start');
+ ktx(X+250,Y-134,'d^2_{\\min}='+fmt(h2,3)+',\\ \\ d^2_{\\max}='+fmt(h2+Math.pow(Math.abs(s0)+0.5,2),3),'#222',12,'start');
+ ktx(X+250,Y-100, ok?'\\text{整段在环内，放得下}':'\\text{超出环，放不下}', ok?'#7A36A8':'#999',14,'start');
+ var mlo=Math.sqrt(6),mhi=Math.sqrt(30)/2;
+ ktx(X+250,Y-64, (m>=mlo&&m<mhi)?('\\sqrt6\\le m<\\dfrac{\\sqrt{30}}{2}\\ \\text{可行}'):'\\text{m 不在可行区间}', '#11834A',13,'start');
+}
+r3m.oninput=d3;r3s.oninput=d3;d3();
+
+/* ---------- 静态文本 KaTeX 渲染（只处理不在 svg 内的元素） ---------- */
+function renderStatic(){
+  if(!window.katex)return;
+  document.querySelectorAll('.tab,.gw-step,.lg,.ctrl label').forEach(function(node){
+    if(node.dataset.kx||node.querySelector('select'))return;
+    var html=node.innerHTML;
+    if(html.indexOf('$')<0)return;
+    /* innerHTML 里的 < > 被转义成 &lt; &gt;，先解码回真实字符再给 KaTeX */
+    html=html.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+    node.innerHTML=html.replace(/\$([^$]+)\$/g,function(_,tex){
+      try{return katex.renderToString(tex,{throwOnError:false,displayMode:false});}catch(e){return tex;}
+    });
+    node.dataset.kx='1';
+  });
+}
+function redrawAll(){d1();d2();d3();}
+
+/* ---------- tab / play ---------- */
+var tabs=document.querySelectorAll('.tab'),scs=document.querySelectorAll('.sc');
+tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.classList.remove('on')});scs.forEach(function(x){x.classList.remove('on')});t.classList.add('on');document.getElementById('sc'+t.dataset.i).classList.add('on');stopAll();};});
+var timers={};
+function stopAll(){for(var k in timers){if(timers[k])cancelAnimationFrame(timers[k]);timers[k]=null;}document.querySelectorAll('.btn').forEach(function(b){b.textContent='▶ 播放';});}
+var p1=document.getElementById('p1'),p2=document.getElementById('p2'),p3=document.getElementById('p3');
+function loop(slider,btn,fn){if(timers[btn.id]){cancelAnimationFrame(timers[btn.id]);timers[btn.id]=null;btn.textContent='▶ 播放';return;}btn.textContent='❚❚ 暂停';var v=parseFloat(slider.value);function tk(){v+=parseFloat(slider.step)*1.2;if(v>parseFloat(slider.max)||v<parseFloat(slider.min))v=parseFloat(slider.min);slider.value=v;fn();timers[btn.id]=requestAnimationFrame(tk);}tk();}
+p1.onclick=function(){loop(r1a,p1,d1)};p2.onclick=function(){loop(r2t,p2,d2)};p3.onclick=function(){loop(r3s,p3,d3)};
+window.geoWidget={seek:function(t){},play:function(){},pause:stopAll};
+
+/* KaTeX 就绪后：渲染静态 + 重画动态（让 foreignObject 内的公式生效） */
+function boot(){renderStatic();redrawAll();}
+if(window.katex){boot();}else{window.addEventListener('load',function(){var w=setInterval(function(){if(window.katex){clearInterval(w);boot();}},50);});}
+})();
+</script></body></html>

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陈分九上周测10 · 错题精讲互动讲义</title><meta name="robots" content="noindex,noarchive"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<style>
+/* KaTeX 行内公式字号与正文一致（默认 1.21em 导致混排时中文显小） */
+.katex{font-size:1em!important;line-height:inherit!important}
+/* 公式字体按试卷规范：字母 Times 斜体、数字/符号 Times 正体 */
+.katex .mathnormal,.katex .mathit{font-family:"Times New Roman",Times,serif!important;font-style:italic!important}
+.katex .mathrm,.katex .text,.katex .mord{font-family:"Times New Roman",Times,serif!important}
+/* mrel/mbin/mop/mpunct 关系与运算符保留 KaTeX 符号字体，避免 ≠ < > 等字形错乱 */
+:root{--ink:#1f2024;--muted:#626674;--line:#e9e9ed;--bg:#fdfdfc;--card:#fff;
+ --blue:#3b82f6;--blue-bg:#eef5ff;--green:#16a34a;--green-bg:#edf8f0;
+ --orange:#e58b3a;--orange-bg:#fff4e8;--purple:#8b5cf6;--purple-bg:#f4efff;
+ --red:#e06878;--red-bg:#fdeef1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Songti SC","STSong","SimSun","Times New Roman",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 28px 90px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+h1{font:700 30px/1.4 "Songti SC",serif;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px;position:sticky;top:0;z-index:9;background:rgba(253,253,252,.96);padding:10px 0;backdrop-filter:blur(6px)}
+.nav a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);
+ border-radius:9px;background:#fff;color:var(--ink);text-decoration:none;font-size:13px}
+.nav a:hover{border-color:#cfd3dd}
+.dot{width:9px;height:9px;border-radius:3px;background:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:22px;
+ box-shadow:0 1px 3px rgba(20,20,30,.03)}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qno{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.qtitle{font:700 20px/1.3 "Songti SC",serif}
+.qsrc{color:var(--muted);font-size:12.5px;margin-top:2px}
+.star{margin-left:auto;color:var(--orange);font-size:13px;letter-spacing:1px}
+.sec{margin-top:18px}
+.sec h3{font:600 15px/1.4 "Songti SC",serif;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.sec h3::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--blue)}
+.stem{background:#fafafb;border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.figbox{margin-top:12px;text-align:center}
+.figbox img{max-width:100%;max-height:330px;
+.figbox.dense img{max-height:460px}border:1px solid var(--line);border-radius:8px}
+.cap{font-size:11.5px;color:var(--muted);margin-top:5px}
+.think{counter-reset:th}
+.think .step{position:relative;padding:8px 0 8px 34px;border-bottom:1px dashed var(--line)}
+.think .step:last-child{border-bottom:none}
+.think .step::before{counter-increment:th;content:counter(th);position:absolute;left:0;top:9px;width:22px;height:22px;
+ border-radius:7px;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:700}
+details.hint{margin-top:10px}
+details.hint summary{cursor:pointer;color:var(--muted);font-size:13px;padding:6px 10px;background:#fafafb;border:1px solid var(--line);border-radius:8px;list-style:none}
+details.hint summary::-webkit-details-marker{display:none}
+details.hint[open] summary{color:var(--ink)}
+.answerbox{margin-top:10px;padding:12px 16px;border-radius:11px;background:var(--green-bg);border:1px solid #d8ecdf}
+.answerbox b{color:#0f7a37}
+.pit{margin-top:10px;padding:10px 14px;border-left:3px solid var(--orange);background:var(--orange-bg);border-radius:0 9px 9px 0;font-size:13.5px}
+.anim{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.stage{width:100%;display:block;background:#fcfcfe}
+.geoframe{width:100%;min-height:340px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+.explore-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px}
+.explore-btn:hover{border-color:var(--blue);color:var(--blue)}
+.lbl{font:15px "Songti SC",serif;fill:#333}
+.lbl.small{font-size:12.5px;fill:#626674}
+.ctrl{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:#fafafb}
+.ctrl button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 14px;cursor:pointer;font-size:13px}
+.ctrl button:hover{border-color:#c7ccd8}
+.ctrl input[type=range]{flex:1;accent-color:var(--blue)}
+.ctrl .val{font-size:12px;color:var(--muted);min-width:56px;text-align:right}
+.c-blue{background:var(--blue)}.c-green{background:var(--green)}.c-orange{background:var(--orange)}
+.c-purple{background:var(--purple)}.c-red{background:var(--red)}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px;margin-top:34px}
+.kbd{font-family:ui-monospace,monospace;background:#f2f2f5;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>陈分九上周测 10 · 错题精讲</h1>
+  <div class="sub">专题互动讲义 · 共 10 题 · 逐题含【原题 / 思考过程 / 答案 / 易错提醒】，需直观演示的题配动画</div>
+  <div class="sub" style="margin-top:6px">第 28 题「完美等直点」溯源：<b>2024 北京大兴初三二模 第 28 题</b>（非一模）。其余 8 题来自 2026 北京各校初三上期中，第 25 题排球来自 2024 北京大兴初三二模。</div>
+</header>
+<nav class="nav"><a href="#q4"><span class="dot" style="background:var(--blue)"></span>第4题 · 旋转齿轮</a><a href="#q14"><span class="dot" style="background:var(--green)"></span>第14题 · 海伦公式求最大面积</a><a href="#q16"><span class="dot" style="background:var(--orange)"></span>第16题 · 二次函数图象与结论</a><a href="#q21"><span class="dot" style="background:var(--purple)"></span>第21题 · 工件槽测铁球直径</a><a href="#q22"><span class="dot" style="background:var(--blue)"></span>第22题 · 一次函数与反比例函数</a><a href="#q23"><span class="dot" style="background:var(--green)"></span>第23题 · “视角”新定义</a><a href="#q25"><span class="dot" style="background:var(--blue)"></span>第25题 · 排球运动轨迹</a><a href="#q26"><span class="dot" style="background:var(--orange)"></span>第26题 · 抛物线与轴对称</a><a href="#q27"><span class="dot" style="background:var(--purple)"></span>第27题 · 直角三角形中的中点探究</a><a href="#q28"><span class="dot" style="background:var(--red)"></span>第28题 · “完美等直点”新定义</a></nav>
+
+<section class="card" id="q4">
+  <div class="qhead">
+    <div class="qno c-blue">1</div>
+    <div><div class="qtitle">第 4 题 · 旋转齿轮</div><div class="qsrc">来源：2026初三上期中 · 十一学校 · 第3题</div></div>
+    <div class="star">★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">1849 年，法国物理学家斐索用旋转齿轮法首次在地面上测出了光速．如图为某齿轮的示意图，齿轮边缘均匀分布着 6 个齿和 6 个齿隙．该齿轮绕其中心旋转一定角度 $\alpha$ 后能与自身重合，则 $\alpha$ 可以为（ ）<br>A．$30^\circ$　　B．$45^\circ$　　C．$60^\circ$　　D．$90^\circ$</span></div>
+    <div class="figbox"><img src="assets/figs/q1.png" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">齿轮“与自身重合”= 旋转后每个齿都落在原来某个齿的位置上。</div><div class="step math">关键量：一圈被均匀分成“齿 + 齿隙”共 12 份，但真正决定对称的是<b>齿</b>. 6 个齿均匀分布，相邻两齿的圆心角 = 360°÷6。</div><div class="step math">所以最小旋转角 = 60°；只要旋转角是 60° 的整数倍都能重合。四个选项中只有 60° 符合。</div></div></div>
+  <div class="sec"><iframe class="geoframe" src="engine_assets/q4_gear_widget.html" loading="lazy" scrolling="no" style="height:455px" title="交互动图"></iframe></div>
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">$\alpha=360^\circ\div 6=60^\circ$（及其整数倍），故选 <b>C</b>。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">别把“齿+齿隙=12份”当成 12 个重复单元：齿与齿隙形状不同，转 30° 只会让齿落到齿隙上，不能重合。</div></details>
+  </div>
+</section>
+<section class="card" id="q14">
+  <div class="qhead">
+    <div class="qno c-green">2</div>
+    <div><div class="qtitle">第 14 题 · 海伦公式求最大面积</div><div class="qsrc">来源：2026初三上期中 · 十一学校 · 第14题</div></div>
+    <div class="star">★★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">我国南宋数学家秦九韶提出利用三边求三角形面积的公式，与海伦公式实质相同：$S=\sqrt{p(p-a)(p-b)(p-c)}$，其中 $p=\dfrac{a+b+c}{2}$。现用一段长 $16\,\text{m}$ 的篱笆围成三角形绿化区域，已知一边长 $6\,\text{m}$，则面积最大为________$\text{m}^2$。</span></div>
+    <div class="figbox"><img src="assets/figs/q2.png" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">周长固定 16，一边固定 6 → 另外两边满足 $a+b=10$，半周长 $p=8$。</div><div class="step math">代入公式：$S^2=8(8-6)(8-a)(8-b)=16(8-a)(8-b)$。</div><div class="step math">注意 $(8-a)+(8-b)=16-(a+b)=6$ 是<b>定值</b>。设 $8-a=3+x,\,8-b=3-x$，则 $(8-a)(8-b)=9-x^2\leq9$（因 $x^2\geq0$），$x=0$ 时最大。</div><div class="step math">于是 $8-a=8-b=3$，即 $a=b=5$，$S^2=16\times 9=144$。</div></div></div>
+  <div class="sec"><iframe class="geoframe" src="engine_assets/q14_heron_widget.html" loading="lazy" scrolling="no" style="height:470px" title="交互动图"></iframe></div>
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">$S_{\max}=\sqrt{16\times 3\times 3}=12\;(\text{m}^2)$。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">“和定积最大”要找对是哪两个量：这里定值来自 $(8-a)+(8-b)=6$，不是 $a+b=10$ 本身。</div></details>
+  </div>
+</section>
+<section class="card" id="q16">
+  <div class="qhead">
+    <div class="qno c-orange">3</div>
+    <div><div class="qtitle">第 16 题 · 二次函数图象与结论</div><div class="qsrc">来源：2026初三上期中 · 北师大附中 · 第16题</div></div>
+    <div class="star">★★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">如图，二次函数 $y=ax^2+bx+c\,(a\neq0)$ 的图象顶点在第一象限，且过点 $A(0,1)$ 和 $B(-1,0)$。下列结论：① $ab&lt;0$；② $b^2&gt;4a$；③ $0&lt;b&lt;1$；④ 过点 $H(0,t)\,(0&lt;t&lt;1)$ 作 $y$ 轴垂线交抛物线于 $D(x_1,t)$、$E(x_2,t)$，交直线 $AB$ 于 $F(x_3,t)$，则 $-2&lt;ax_1+ax_2+x_3&lt;0$。其中正确的是_______。</span></div>
+    <div class="figbox"><img src="assets/figs/q3.png" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">由 $A(0,1)$ 得 $c=1$；由 $B(-1,0)$ 得 $a-b+c=0$，即 $b=a+1$。</div><div class="step math">顶点在第一象限 → 开口向下 $a&lt;0$，对称轴 $x=-\dfrac{b}{2a}&gt;0$ → $b&gt;0$；结合 $b=a+1$ 得 $0&lt;b&lt;1$，$-1&lt;a&lt;0$。于是 ① $ab&lt;0$ ✓，③ ✓。</div><div class="step math">② $a&lt;0$ 时 $4a&lt;0$，而 $b^2&gt;0$，故 $b^2&gt;4a$ 恒成立 ✓。</div><div class="step math">④ 直线 $AB$：$y=x+1$，故 $x_3=t-1$；$x_1,x_2$ 是 $ax^2+bx+1=t$ 的两根，$x_1+x_2=-\dfrac{b}{a}$，所以 $ax_1+ax_2=-b$。原式 $=-b+t-1$。由 $b=a+1$ 得 $=-a-2+t$，因 $-1&lt;a&lt;0,\,0&lt;t&lt;1$，故 $-2&lt;\text{原式}&lt;0$ ✓。</div></div></div>
+  <div class="sec"><iframe class="geoframe" src="engine_assets/q16_parab_widget.html" loading="lazy" scrolling="no" style="height:495px" title="交互动图"></iframe></div>
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">正确的结论是 <b>①②③④</b>。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">第④问的核心是“韦达定理整体代入”：$ax_1+ax_2=a(x_1+x_2)=-b$，不必解出 $x_1,x_2$。</div></details>
+  </div>
+</section>
+<section class="card" id="q21">
+  <div class="qhead">
+    <div class="qno c-purple">4</div>
+    <div><div class="qtitle">第 21 题 · 工件槽测铁球直径</div><div class="qsrc">来源：2026初三上期中 · 十一学校 · 第21题</div></div>
+    <div class="star">★★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">用工件槽（图1）检测铁球大小，工件槽两个底角均为 $90^\circ$，尺寸如图（单位 cm）。将铁球放入槽内，若同时具有 $A$、$B$、$E$ 三个接触点则大小符合要求。图2是过球心 $O$ 及 $A$、$B$、$E$ 的截面示意图，求铁球直径。</span></div>
+    <div class="figbox"><img src="assets/figs/q4.png" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">读截面图：槽底宽 $CD=16$，球与两腰分别切于 $A$、$B$，与底切于 $E$。由切线长定理与矩形结构可得 $A$、$B$ 关于中线对称，$AB=16$，中点到切点 $E$ 的距离（弓高）为 4。</div><div class="step math">设球半径 $R=OA=OE$。取 $AB$ 中点 $P$，则 $AP=8$，$OP=R-4$（球心到弦 $AB$ 的距离）。</div><div class="step math">在直角三角形 $\triangle OAP$ 中用勾股定理：$R^2=8^2+(R-4)^2$。</div></div></div>
+  
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">$R^2=64+R^2-8R+16\Rightarrow 8R=80\Rightarrow R=10$，直径为 <b>$20\,\text{cm}$</b>。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">“弦—弓高—半径”模型：$R^2=(\text{半弦})^2+(R-\text{弓高})^2$，注意 $OP=R-4$ 而不是 $R+4$。</div></details>
+  </div>
+</section>
+<section class="card" id="q22">
+  <div class="qhead">
+    <div class="qno c-blue">5</div>
+    <div><div class="qtitle">第 22 题 · 一次函数与反比例函数</div><div class="qsrc">来源：2026初三上期中 · 十一学校 · 第22题</div></div>
+    <div class="star">★★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">在平面直角坐标系中，一次函数 $y=kx+b\,(k&gt;0)$ 与反比例函数 $y=\dfrac{m}{x}\,(m\neq0)$ 的图象交于 $A(1,6)$ 和点 $B$。① 用含 $k$ 的式子表示 $b$；② 当 $x&lt;-3$ 时，对每一个 $x$，反比例函数值都大于一次函数值，直接写出 $k$ 的取值范围。</span></div>
+    <div class="figbox"><img src="assets/figs/q5.png" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">求 $m$：$A(1,6)$ 在 $y=\frac{m}{x}$ 上 → $m=6$。求 $b$：$A$ 在直线上 → $k+b=6$，故 $b=6-k$。</div><div class="step math">求另一交点 $B$：联立 $kx+6-k=\dfrac{6}{x}$，得 $kx^2+(6-k)x-6=0$。已知一根 $x=1$，由两根之积 $x_1x_2=-\dfrac{6}{k}$ 得 $x_B=-\dfrac{6}{k}$。</div><div class="step math">“$x&lt;-3$ 时反比例在上”→ 交点 $B$ 不能落在 $x&lt;-3$ 内，否则图象会交换上下。$k&gt;0$ 时 $x_B=-\frac{6}{k}&lt;0$，要求 $x_B\geq -3$。</div><div class="step math">由 $-\dfrac{6}{k}\geq-3$ 且 $k&gt;0$ 得 $k\geq2$。</div></div></div>
+  <div class="sec"><iframe class="geoframe" src="engine_assets/q22_range_widget.html" loading="lazy" scrolling="no" style="height:580px" title="交互动图"></iframe></div>
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">① $b=6-k$；② <b>$k\geq2$</b>。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">不等式两边乘正数 $k$ 方向不变；别漏掉题设 $k&gt;0$，否则 $x_B=-\frac{6}{k}$ 的符号会判断错。</div></details>
+  </div>
+</section>
+<section class="card" id="q23">
+  <div class="qhead">
+    <div class="qno c-green">6</div>
+    <div><div class="qtitle">第 23 题 · “视角”新定义</div><div class="qsrc">来源：2026初三上期中 · 四中 · 第21题</div></div>
+    <div class="star">★★★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">自一点引出的两条射线分别经过线段两端，这两条射线所成角称为该点对该线段的视角。① 如图②，已知线段 $AB$ 与直线 $l$，在 $l$ 上取点 $P$ 使视角最大。小聪发现：过 $A$、$B$ 作 $\odot O$ 与 $l$ 相切于 $P$ 时视角最大，请完成证明。② 如图③，$A$、$B$ 是足球门两端，$CD$ 是边线，$\angle ADC=90^\circ$，用直尺圆规在 $CD$ 上求作点 $P$ 使视角最大（保留作图痕迹）。</span></div>
+    <div class="figbox"><img src="assets/figs/q6.png" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">① 在 $l$ 上任取另一点 $Q$，连 $AQ$ 交 $\odot O$ 于 $H$，连 $BH$。</div><div class="step math">同弧 $AB$ 所对圆周角相等：$\angle APB=\angle AHB$；又 $\angle AHB$ 是 $\triangle QHB$ 的外角，故 $\angle AHB&gt;\angle AQB$。</div><div class="step math">于是 $\angle APB&gt;\angle AQB$，即切点 $P$ 处视角最大。</div><div class="step math">② 尺规步骤（依据切割线定理 $DP^2=DA\cdot DB$）：① 过 $D$ 作 $CD$ 的垂线；② 作 $AD$、$BD$ 的比例中项 $DQ=\sqrt{DA\cdot DB}$（用半圆法：以 $AD+DB$ 为直径作半圆，过 $D$ 的垂线交半圆所得线段即 $DQ$）；③ 以 $D$ 为圆心、$DQ$ 为半径画弧交 $CD$ 于 $P$，连 $PA,PB$。$P$ 即所求（过 $A,B,P$ 的圆与 $CD$ 相切于 $P$）。保留作图痕迹。</div></div></div>
+  <div class="sec"><iframe class="geoframe" src="engine_assets/q23_construct_widget.html" loading="lazy" scrolling="no" style="height:560px" title="交互动图"></iframe></div>
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">① 由圆周角定理与三角形外角定理得 $\angle APB&gt;\angle AQB$，切点视角最大；② 作 $DQ=\sqrt{DA\cdot DB}$，以 $D$ 为圆心 $DQ$ 为半径交 $CD$ 于 $P$，连 $PA,PB$（保留作图痕迹）。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">外角定理的方向别写反：$\angle AHB=\angle HQB+\angle HBQ&gt;\angle AQB$。作图必须保留痕迹。</div></details>
+  </div>
+</section>
+<section class="card" id="q25">
+  <div class="qhead">
+    <div class="qno c-blue">7</div>
+    <div><div class="qtitle">第 25 题 · 排球运动轨迹</div><div class="qsrc">来源：2024初三二模 · 大兴 · 第25题</div></div>
+    <div class="star">★★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">爱思考的小丽观看排球比赛发现：排球被垫起后沿弧线运动，轨迹类似抛物线的一部分。经实地测量，排球场长 $18\,\text{m}$，球网在场地中央且高 $2.24\,\text{m}$。建立如图所示坐标系（原点在左边界），发球时击球高度为 $OA$。测得排球运动过程中竖直高度 $y$ 与水平距离 $x$ 的几组数据：$(0,2.00),(2,2.44),(4,2.71),(6,2.80),(8,2.71),(11,2.24),(12,2.00)$。① 在坐标系中画出排球运行轨迹；② 根据表格数据和轨迹形状，求 $y$ 与 $x$ 近似满足的函数关系式；(2) 通过计算判断这次发球能否过网、是否出界，并说明理由。（$\sqrt{14}\approx3.74$）</span></div>
+    <div class="figbox"><img src="assets/figs/q29_volleyball.svg" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">① 描点：把表中 $(x,y)$ 各点标在坐标系中，用<b>平滑曲线</b>顺次连接，得到开口向下的抛物线（如题图）。</div><div class="step math">② 由数据看顶点在 $(6,2.80)$，设顶点式 $y=a(x-6)^2+2.80$。代入 $(0,2.00)$：$2=36a+2.8$，得 $a=-\dfrac{1}{45}$。</div><div class="step math">故 $y=-\dfrac{1}{45}(x-6)^2+\dfrac{14}{5}$（即 $y=-\dfrac{1}{45}x^2+\dfrac{4}{15}x+2$）。检验 $(4,2.71),(8,2.71),(11,2.24)$ 均吻合。</div><div class="step math">(2) 过网：球网在场地中央 $x=9$，此时 $y=-\dfrac{1}{45}(9-6)^2+2.8=2.60>2.24$，故<b>能过网</b>。</div><div class="step math">出界：令 $y=0$ 得 $(x-6)^2=126=9\times14$，$x=6+3\sqrt{14}\approx6+3\times3.74=17.22<18$，落点在右边界内，故<b>未出界</b>。</div></div></div>
+  <div class="sec"><iframe class="geoframe" src="engine_assets/q29_trajectory_widget.html" loading="lazy" scrolling="no" style="height:560px" title="交互动图"></iframe></div>
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">① 抛物线如题图；② $y=-\dfrac{1}{45}(x-6)^2+\dfrac{14}{5}$；(2) 能过网（$y(9)=2.60>2.24$），未出界（落点 $x\approx17.22<18$）。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">② 设顶点式要先由数据确定顶点 $(6,2.80)$；$(2)$ 出界判据是**落地点** $y=0$ 的横坐标，不是 $x=12$ 处——$12$ 只是表中最后一个测点，球还在空中。</div></details>
+  </div>
+</section>
+<section class="card" id="q26">
+  <div class="qhead">
+    <div class="qno c-orange">8</div>
+    <div><div class="qtitle">第 26 题 · 抛物线与轴对称</div><div class="qsrc">来源：2026初三上期中 · 北师大附中 · 第26题</div></div>
+    <div class="star">★★★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">抛物线 $C_1:y=ax^2+bx+c$ 过 $A(0,1)$，对称轴为 $x=-1+\dfrac{1}{a}$。① 求 $c$，并用含 $a$ 的式子表示 $b$ 和 $C_1$ 顶点坐标；② 点 $P(m,t)$ 在 $C_1$ 上，$C_1$ 关于直线 $y=t-2$ 对称的抛物线为 $C_2$，若存在实数 $m$ 使 $C_1$ 与 $C_2$ 交于点 $Q$ 且 $Q$ 横坐标为 $-1$，求 $a$ 的取值范围。</span></div>
+    <div class="figbox"><img src="assets/figs/q7.png" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">① $c=1$；由 $-\dfrac{b}{2a}=-1+\dfrac1a$ 得 $b=2a-2$。顶点横坐标 $-1+\dfrac1a$，代入得纵坐标 $-a+3-\dfrac1a$。</div><div class="step math">② 设 $f(x)=ax^2+bx+1$。关于水平线 $y=t-2$ 对称后，$C_2:y=2(t-2)-f(x)$。交点处两式相等：$f(x)=2(t-2)-f(x)$，即交点纵坐标 $y=t-2$、且在 $C_1$ 上。</div><div class="step math">把交点横坐标 $-1$ 代入：$f(-1)=a-b+1=-a+3=t-2$，故 $t=-a+5$。</div><div class="step math">又 $P(m,t)$ 在 $C_1$ 上 → 方程 $f(m)=t$ 有实根，即 $am^2+(2a-2)m+(a-4)=0$ 有解。判别式 $\Delta=(2a-2)^2-4a(a-4)=8a+4\geq0$，得 $a\geq-\dfrac12$；又 $a\neq0$。</div></div></div>
+  <div class="sec"><iframe class="geoframe" src="engine_assets/q26_fold_widget.html" loading="lazy" scrolling="no" style="height:655px" title="交互动图"></iframe></div>
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">$c=1$，$b=2a-2$，顶点 $\left(-1+\dfrac1a,\;-a+3-\dfrac1a\right)$；② <b>$a\geq-\dfrac{1}{2}$ 且 $a\neq0$</b>。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">“两图像交点在水平对称轴上”是关键：交点纵坐标必为 $t-2$，即 $f(x)=t-2$（对称轴恰是两函数值的中点）。</div></details>
+  </div>
+</section>
+<section class="card" id="q27">
+  <div class="qhead">
+    <div class="qno c-purple">9</div>
+    <div><div class="qtitle">第 27 题 · 直角三角形中的中点探究</div><div class="qsrc">来源：2026初三上期中 · 八中 · 第27题</div></div>
+    <div class="star">★★★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">如图，$\text{Rt}\triangle ABC$ 中 $\angle ACB=90^\circ$，$P$、$D$ 分别为 $AB$、$AC$ 中点，$BC=CD$，连接 $BD$、$CP$。① 设 $\angle ABD=\alpha$，求 $\angle CPB$（用含 $\alpha$ 的式子表示）；② 作 $PM\perp AB$ 交 $BD$ 于 $M$，在线段 $BP$ 上截取 $PN=PM$，连接 $CN$ 交 $BD$ 于 $Q$，连接 $PQ$。依题意补全图形；探究 $PQ$ 与 $CQ$ 的数量关系并证明。</span></div>
+    <div class="figbox dense"><img src="assets/figs/q27_engine.svg" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">① $P$ 是斜边 $AB$ 中点 → $PC=PB$（直角三角形斜边中线等于斜边一半）→ $\angle CPB=180^\circ-2\angle PBC=180^\circ-2\angle ABC$。</div><div class="step math">又 $D$ 是 $AC$ 中点且 $BC=CD$ → $AC=2BC$，故 $\triangle BCD$ 是等腰直角三角形，$\angle DBC=45^\circ$；于是 $\angle ABC=\alpha+45^\circ$。</div><div class="step math">代入得 $\angle CPB=180^\circ-2(\alpha+45^\circ)=90^\circ-2\alpha$。</div><div class="step math">② 作图：过 $P$ 作 $PM\perp AB$ 交 $BD$ 于 $M$；在 $BP$ 上截取 $PN=PM$（$PM=PN$ 且 $\angle MPN=90^\circ$，即 $\triangle MPN$ 是等腰直角三角形）；连 $CN$ 交 $BD$ 于 $Q$，连 $PQ$。</div><div class="step math">观察：$\triangle MPN$ 等腰直 → 想到<b>手拉手模型</b>。设 $PC$ 与 $BD$ 的交点为 $F$（原图无字母）；由 $\angle ABD=\alpha$ 导角得 $\angle PMF=\angle PFM$，故 $PF=PM=PN$，可证 $\triangle BPF\cong\triangle CPN$（SAS），得 $\angle NCP=\angle ABD=\alpha$。</div><div class="step math">由 $\angle DBC=45^\circ$（$\triangle BCD$ 等腰直）及导角得 $\angle QCB=45^\circ$，故 $\triangle BQC$ 为等腰直角三角形 → $BQ=CQ$，$\angle BQC=90^\circ$。</div><div class="step math">又 $BP=CP$（斜边中线）、$PQ$ 公共 → $\triangle BQP\cong\triangle CQP$（SSS）→ $\angle BQP=\angle CQP=135^\circ$，故 $\angle PQD=45^\circ$（$D$ 在 $BQ$ 延长线上）。</div><div class="step math">再由导角得 $\angle PDQ=45^\circ$、$\angle CQD=90^\circ$，于是 $\triangle PQD$、$\triangle CQD$ 均为等腰直角三角形 → $QD=\sqrt2\,PQ=CQ$，故 <b>$CQ=\sqrt2\,PQ$</b>。</div></div></div>
+  <div class="sec"><iframe class="geoframe" src="engine_assets/q27_steps_widget.html" loading="lazy" scrolling="no" style="height:560px" title="交互动图"></iframe></div>
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">① $\angle CPB=90^\circ-2\alpha$；② <b>$CQ=\sqrt{2}\,PQ$</b>（即 $PQ=\dfrac{\sqrt2}{2}CQ$）。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">② 的突破口是看出 $\triangle MPN$ 等腰直，联想到手拉手/一线三垂直；给 $PC$ 与 $BD$ 的交点命名为 $F$，导角证 $PF=PM=PN$ 是关键跳板；关键是证 $\triangle BQC$、$\triangle PQD$、$\triangle CQD$ 三个等腰直角三角形；全等应证 $\triangle BQP\cong\triangle CQP$（SSS），别错写成 $\triangle AQP$（$AQ\neq BQ$）。</div></details>
+  </div>
+</section>
+<section class="card" id="q28">
+  <div class="qhead">
+    <div class="qno c-red">10</div>
+    <div><div class="qtitle">第 28 题 · “完美等直点”新定义</div><div class="qsrc">来源：2024初三二模 · 大兴 · 第28题</div></div>
+    <div class="star">★★★</div>
+  </div>
+  <div class="sec"><h3>题目</h3><div class="stem"><span class="math">对点 $T$、$M(a,b)$、$N(n,0)$，若点 $N$ 以 $T$ 为中心逆时针旋转 $90^\circ$ 后与 $M$ 重合，则称 $T$ 为线段 $MN$ 的“完美等直点”。① 当 $a=0,b=2,n=2$ 时求 $T$；② 当 $a=0,n=2$，直线 $y=x+2$ 上的点 $T$ 满足条件，求 $T$ 与 $b$；③ 当 $-2\leq n\leq4$，$M(a,b)$ 在以 $(1,1)$ 为圆心、$\sqrt{2}$ 为半径的圆上时，求 $T$ 横坐标 $t$ 的取值范围。</span></div>
+    <div class="figbox"><img src="assets/figs/q28_engine.svg" alt="题图"></div>
+  </div>
+  <div class="sec"><h3>思考过程</h3><div class="think"><div class="step math">把旋转写成坐标关系：设 $T(t,s)$。向量 $\overrightarrow{TN}=(n-t,-s)$，逆时针转 $90^\circ$ 得 $(s,\,n-t)$，它应等于 $\overrightarrow{TM}=(a-t,\,b-s)$。</div><div class="step math">于是 $a=t+s$，$b=n-t+s$。① 代入 $M(0,2),N(2,0)$：解得 $t=0,s=0$，即 $T(0,0)$。</div><div class="step math">② $T$ 在 $y=x+2$ 上 → $s=t+2$。由 $a=0=t+s$ 得 $t=-1$，$s=1$；再由 $b=n-t+s=2+1+1=4$。故 $T(-1,1),b=4$。</div><div class="step math">③ $M$ 在圆上：$(a-1)^2+(b-1)^2=2$，代入 $a=t+s,\,b=n-t+s$，令 $u=t+s-1$ 得 $u^2+(u+n-2t)^2=2$。把 $u$ 看作未知数，判别式 $\geq0$ → $(n-2t)^2\leq4$ → $\dfrac n2-1\leq t\leq\dfrac n2+1$。$n\in[-2,4]$ 取并集。</div></div></div>
+  <div class="sec"><iframe class="geoframe" src="engine_assets/q28_rotate_widget.html" loading="lazy" scrolling="no" style="height:560px" title="交互动图"></iframe></div><div class="sec"><iframe class="geoframe" src="engine_assets/q28_dual_widget.html" loading="lazy" scrolling="no" style="height:560px" title="双滑杆交互动图"></iframe></div>
+  <div class="sec"><h3>答案</h3><div class="answerbox"><span class="math">① $T(0,0)$；② $T(-1,1)$，$b=4$；③ <b>$-2\leq t\leq 3$</b>。</span></div>
+    <details class="hint"><summary>⚠ 易错提醒（点击展开）</summary><div class="pit math">旋转 $90^\circ$ 的坐标公式方向：$(u,v)\to(-v,u)$ 是逆时针；方向写反会导致符号全错。③ 中要把 $u$ 当作变量用判别式求“存在”。</div></details>
+  </div>
+</section>
+<footer><a href="#">↑ 回到顶部</a></footer>
+</div>
+<script>
+/* ---- KaTeX ---- */
+const KATEX_CSS='assets/katex/katex.min.css';
+if(!document.querySelector('link[href="'+KATEX_CSS+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=KATEX_CSS;document.head.appendChild(l);}
+const katexScript=document.createElement('script');katexScript.src='assets/katex/katex.min.js';
+katexScript.onload=()=>{
+  document.querySelectorAll('.math').forEach(el=>{
+    // 只替换 $...$ 片段，保留 <br>/<b> 等原有 HTML
+    const src=el.innerHTML;
+    const parts=src.split(/(\$[^$]+\$)/g);
+    el.innerHTML=parts.map(p=>{
+      if(p.length>2&&p[0]==='$'&&p[p.length-1]==='$'){
+        try{const raw=p.slice(1,-1).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');return katex.renderToString(raw,{throwOnError:false,displayMode:false});}catch(e){return p;}
+      }
+      return p;
+    }).join('');
+  });
+};document.head.appendChild(katexScript);
+
+/* ---- 动画公共 ---- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
+function txt(parent,x,y,s,cls){const t=el('text',{x,y,class:cls||'lbl small'},parent);t.textContent=s;return t;}
+function setupCtrl(box,draw){const range=box.querySelector('[data-range]');const play=box.querySelector('[data-play]');const reset=box.querySelector('[data-reset]');const val=box.querySelector('.val');let fmt=null;
+  let raf=null;
+  function render(){const v=parseFloat(range.value);draw(v);val.textContent=fmt?fmt(v):v;}
+  range.addEventListener('input',()=>{stop();render();});
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}play.textContent='播放';}
+  play.addEventListener('click',()=>{
+    if(raf){stop();return;}
+    play.textContent='暂停';
+    const max=parseFloat(range.max),min=parseFloat(range.min);
+    let v=parseFloat(range.value);if(v>=max)v=min;
+    let last=performance.now();
+    function tick(now){const dt=(now-last)/1000;last=now;v+=dt*(max-min)/3.2;if(v>=max){v=max;range.value=v;render();stop();return;}range.value=v;render();raf=requestAnimationFrame(tick);}
+    raf=requestAnimationFrame(tick);
+  });
+  reset.addEventListener('click',()=>{stop();range.value=range.min;render();});
+  render();
+  return f=>{fmt=f;render();};
+}
+function buildGear(g,ghost){const stroke=ghost?'#9aa2b1':'#3b82f6',fill=ghost?'none':'rgba(59,130,246,.42)',dash=ghost?'4 3':'';for(let k=0;k<6;k++){const a=k*60*Math.PI/180;const r1=42,r2=76;const x1=r1*Math.cos(a-0.22),y1=r1*Math.sin(a-0.22);const x2=r2*Math.cos(a-0.13),y2=r2*Math.sin(a-0.13);const x3=r2*Math.cos(a+0.13),y3=r2*Math.sin(a+0.13);const x4=r1*Math.cos(a+0.22),y4=r1*Math.sin(a+0.22);el('polygon',{points:`${x1},${y1} ${x2},${y2} ${x3},${y3} ${x4},${y4}`,fill:fill,stroke:stroke,'stroke-width':'1.5','stroke-dasharray':dash},g);}el('circle',{r:38,fill:'#fff',stroke:stroke,'stroke-width':'2','stroke-dasharray':dash},g);el('circle',{r:9,fill:stroke},g);}
+
+/* ---- 逐题动画 ---- */
+function initAnims(){
+ document.querySelectorAll('.anim').forEach(box=>{
+  const kind=box.dataset.anim;
+  if(kind==='gear'){const ghost=box.querySelector('#gearGhost'),g=box.querySelector('#gearG');
+    buildGear(ghost,true);buildGear(g,false);
+    const sf=setupCtrl(box,v=>{g.setAttribute('transform',`translate(300,130) rotate(${v})`);
+      box.querySelector('#gearA').textContent=v.toFixed(0);
+      const near=v<0.6||v>59.4;
+      const st=box.querySelector('#gearStatus');
+      st.textContent=near?'✓ 与初始位置重合':'✗ 尚未重合（齿轮尖对上了齿隙）';
+      st.setAttribute('fill',near?'#16a34a':'#e06878');});sf(v=>v.toFixed(0)+'°');}
+  if(kind==='heron'){const g=box.querySelector('#heronG');
+    function draw(p){
+      g.innerHTML='';
+      const x=(p-50)/50*2;               // x ∈ [-2,2]
+      const a=5-x,b=5+x;                 // 另两边 a=AC, b=AB；BC=6
+      const S2=144-16*x*x, S=Math.sqrt(Math.max(0,S2));
+      const hx=(b*b-a*a+36)/12;
+      const h=Math.sqrt(Math.max(0,b*b-hx*hx));
+      // 左：三角形（底 BC=6，高随 x 变）
+      const X0=45,X1=375,Yb=248,sc=48;
+      el('line',{x1:X0,y1:Yb,x2:X1,y2:Yb,stroke:'#333','stroke-width':'2'},g);
+      const Ax=X0+hx*sc, Ay=Yb-h*sc;
+      el('polygon',{points:`${X0},${Yb} ${Ax},${Ay} ${X1},${Yb}`,fill:'#eaf3ff',stroke:'#3b82f6','stroke-width':'2'},g);
+      el('circle',{cx:Ax,cy:Ay,r:5,fill:'#ea8b3b'},g);
+      txt(g,X0+55,Yb+18,'BC = 6','lbl small');
+      txt(g,(X0+Ax)/2-16,(Yb+Ay)/2-6,'b='+b.toFixed(1),'lbl small');
+      txt(g,(Ax+X1)/2-16,(Yb+Ay)/2-6,'a='+a.toFixed(1),'lbl small');
+      txt(g,Ax+8,Ay-8,'A','lbl small');
+      // 右：S² = 144 − 16x² 抛物线（顶点即最大值）
+      const px0=432,px1=600,py0=250,py1=60,cx=516,sx=38,sy=(py0-py1)/144;
+      el('line',{x1:px0,y1:py0,x2:px1,y2:py0,stroke:'#333','stroke-width':'1.2'},g);
+      el('line',{x1:cx,y1:py1-8,x2:cx,y2:py0+6,stroke:'#333','stroke-width':'1.2'},g);
+      let d='';for(let u=-2.2;u<=2.2;u+=0.1){const V=144-16*u*u;const X=cx+u*sx,Y=py0-V*sy;d+=(d?' L':'M')+X+','+Y;}
+      el('path',{d,fill:'none',stroke:'var(--green)','stroke-width':'2.5'},g);
+      const V=Math.max(0,S2),X=cx+x*sx,Y=py0-V*sy;
+      el('circle',{cx:X,cy:Y,r:5,fill:'var(--red)'},g);
+      txt(g,cx-4,py0+16,'x','lbl small');txt(g,px0+2,py1-4,'S²','lbl small');
+      // 数值随滑块更新
+      box.querySelector('#heronNums').textContent='x='+x.toFixed(1)+', a='+a.toFixed(1)+', b='+b.toFixed(1);
+      box.querySelector('#heronS2').textContent='S²='+S2.toFixed(1);
+      box.querySelector('#heronSv').textContent='S='+S.toFixed(2);
+    }
+    const sf=setupCtrl(box,draw);sf(v=>((v-50)/50*2).toFixed(1));}
+  if(kind==='parab'){const g=box.querySelector('#parabG');
+    function draw(v){g.innerHTML='';
+      const a=-0.5,b=0.5,c=1;              // 满足题设：过 A(0,1)、B(−1,0)，顶点在第一象限
+      const t=v/100;                       // H(0,t), 0<t<1
+      const X=(x)=>210+x*40, Y=(y)=>200-y*60;
+      // 坐标轴
+      el('line',{x1:20,y1:Y(0),x2:400,y2:Y(0),stroke:'#333','stroke-width':'1.3'},g);
+      el('line',{x1:X(0),y1:20,x2:X(0),y2:285,stroke:'#333','stroke-width':'1.3'},g);
+      txt(g,394,Y(0)+16,'x','lbl small');txt(g,X(0)+6,24,'y','lbl small');
+      // 抛物线
+      let d='';for(let x=-4;x<=4.5;x+=0.1){const y=a*x*x+b*x+c;d+=(d?' L':'M')+X(x)+','+Y(y);}
+      el('path',{d,fill:'none',stroke:'var(--orange)','stroke-width':'2.5'},g);
+      // 直线 AB: y=x+1
+      el('line',{x1:X(-4),y1:Y(-3),x2:X(3),y2:Y(4),stroke:'var(--blue)','stroke-width':'2'},g);
+      el('circle',{cx:X(0),cy:Y(1),r:4,fill:'var(--blue)'},g);txt(g,X(0)+6,Y(1)-8,'A(0,1)','lbl small');
+      el('circle',{cx:X(-1),cy:Y(0),r:4,fill:'var(--blue)'},g);txt(g,X(-1)-38,Y(0)+16,'B(−1,0)','lbl small');
+      // 过 H 的水平线 y=t
+      el('line',{x1:X(-4),y1:Y(t),x2:X(4.5),y2:Y(t),stroke:'#999','stroke-dasharray':'4 4'},g);
+      el('circle',{cx:X(0),cy:Y(t),r:4,fill:'var(--red)'},g);txt(g,X(0)-34,Y(t)-8,'H(0,t)','lbl small');
+      // 交点 D,E（抛物线 y=t）、F（直线 y=t）
+      const disc=b*b-4*a*(c-t);
+      const x1=(-b-Math.sqrt(disc))/(2*a),x2=(-b+Math.sqrt(disc))/(2*a); // x1<x2
+      const x3=t-1;
+      [[x1,'D','var(--green)'],[x2,'E','var(--green)'],[x3,'F','var(--purple)']].forEach(([xx,lab,col])=>{
+        el('circle',{cx:X(xx),cy:Y(t),r:5,fill:col},g);
+        txt(g,X(xx)-8,Y(t)+18,lab+'('+xx.toFixed(2)+')','lbl small');
+      });
+      box.querySelector('#p16t2').textContent='x₁+x₂ = −b/a = '+(-b/a).toFixed(1);
+      box.querySelector('#p16t3').textContent='x₃ = t−1 = '+x3.toFixed(2);
+      box.querySelector('#p16t4').textContent='a(x₁+x₂)+x₃ = '+(-b+x3).toFixed(2);
+    }
+    const sf=setupCtrl(box,draw);sf(v=>'t='+(v/100).toFixed(2));}
+if(kind==='ball'){const g=box.querySelector('#ballG');
+    function draw(v){g.innerHTML='';
+      el('rect',{x:120,y:60,width:300,height:170,fill:'#f7f9fc',stroke:'#333','stroke-width':'2'},g);
+      el('rect',{x:190,y:120,width:160,height:110,fill:'#fff',stroke:'#333','stroke-width':'2'},g);
+      const sag=2+v/100*4;                 // 弓高随滑块 2→6
+      const R=(64+sag*sag)/(2*sag);        // R²=8²+(R−sag)²
+      const scale=8/R;                      // 保持半弦显示宽 80px
+      const rr=R*scale, cy=210-(R-sag)*scale;
+      el('circle',{cx:270,cy:cy,r:rr,fill:'#eef5ff',stroke:'var(--blue)','stroke-width':'2'},g);
+      el('line',{x1:190,y1:cy,x2:350,y2:cy,stroke:'#888','stroke-dasharray':'4 4'},g);
+      el('circle',{cx:270,cy:cy,r:4,fill:'#333'},g);txt(g,278,cy-6,'O','lbl');
+      txt(g,250,cy+16,'P','lbl small');txt(g,140,246,'CD=16','lbl small');
+      txt(g,300,246,'弓高 '+sag.toFixed(1),'lbl small');txt(g,140,50,'半弦 AP=8','lbl small');
+      txt(g,430,90,'弓高 = '+sag.toFixed(1),'lbl');txt(g,430,116,'R = '+R.toFixed(2),'lbl');
+      txt(g,430,142,'R² = 8²+(R−弓高)²','lbl small');
+    }
+    const sf=setupCtrl(box,draw);sf(v=>v+'%');}
+  if(kind==='hyper'){const g=box.querySelector('#hyperG')||(()=>{const s=box.querySelector('svg.stage');return el('g',{id:'hyperG'},s)})();
+    function draw(v){g.innerHTML='';
+      const k=2+v/100*3,b=6-k,xb=-6/k;
+      const X=(x)=>215+x*18,Y=(y)=>150-y*22;
+      el('line',{x1:30,y1:Y(0),x2:400,y2:Y(0),stroke:'#333','stroke-width':'1.3'},g);
+      el('line',{x1:X(0),y1:15,x2:X(0),y2:285,stroke:'#333','stroke-width':'1.3'},g);
+      // 满足区间 x<-3 的阴影：反比例在直线上方
+      const xL=-9,xR=Math.min(-3,xb);
+      if(xR>xL){
+        let hpath='M '+X(xL)+','+Y(6/xL);
+        for(let x=xL;x<=xR;x+=0.1)hpath+=' L '+X(x)+','+Y(6/x);
+        for(let x=xR;x>=xL;x-=0.1)hpath+=' L '+X(x)+','+Y(k*x+b);
+        hpath+=' Z';
+        el('path',{d:hpath,fill:'rgba(22,163,74,.16)',stroke:'none'},g);
+      }
+      // 双曲线
+      let d1='',d2='';for(let x=0.7;x<=9;x+=0.2){d1+=(d1?' L':'M')+X(x)+','+Y(6/x);}
+      for(let x=-9;x<=-0.7;x+=0.2){d2+=(d2?' L':'M')+X(x)+','+Y(6/x);}
+      el('path',{d:d1,fill:'none',stroke:'var(--blue)','stroke-width':'2.5'},g);
+      el('path',{d:d2,fill:'none',stroke:'var(--blue)','stroke-width':'2.5'},g);
+      // 直线
+      el('line',{x1:X(-9),y1:Y(k*-9+b),x2:X(9),y2:Y(k*9+b),stroke:'var(--orange)','stroke-width':'2'},g);
+      // 关键点
+      el('circle',{cx:X(1),cy:Y(6),r:4,fill:'var(--red)'},g);txt(g,X(1)+6,Y(6)-8,'A(1,6)','lbl small');
+      el('circle',{cx:X(xb),cy:Y(6/xb),r:5,fill:'var(--red)'},g);txt(g,X(xb)-70,Y(6/xb)+18,'B('+xb.toFixed(1)+')','lbl small');
+      // x=-3 分界虚线
+      el('line',{x1:X(-3),y1:20,x2:X(-3),y2:280,stroke:'#888','stroke-dasharray':'4 4'},g);
+      txt(g,X(-3)-14,278,'x=−3','lbl small');
+      txt(g,432,80,'k = '+k.toFixed(2),'lbl');txt(g,432,106,'x_B = −6/k = '+xb.toFixed(2),'lbl');
+      txt(g,432,134,(xb>=-3?'✓ 满足':'✗ 不满足')+'：x_B '+(xb>=-3?'≥':'<')+' −3','lbl');
+      txt(g,432,162,'绿色阴影 = x<−3 区间','lbl small');
+      txt(g,432,186,'反比例图像在直线上方','lbl small');
+    }
+    const sf=setupCtrl(box,draw);sf(v=>(2+v/100*3).toFixed(2));}
+if(kind==='view'){const g=box.querySelector('#viewG')||(()=>el('g',{id:'viewG'},box.querySelector('svg.stage')))();
+    const A=[200,60],B=[200,130],D=[200,220],M=[200,140];
+    const R=80, Q=[200+Math.sqrt(R*R-10*10),130], DP=Math.hypot(Q[0]-D[0],Q[1]-D[1]), P=[200+DP,220];
+    const steps=[
+      '步骤0：已知球门 AB 与边线 CD，∠ADC=90°',
+      '步骤1：延长 AB 交 CD 于点 D',
+      '步骤2：作 AD 中点 M，以 AD 为直径作半圆（圆规痕迹）',
+      '步骤3：过 B 作垂直于 AD 的线，交半圆于 Q',
+      '步骤4：以 D 为圆心、DQ 为半径画弧交 CD 于 P，连 PA、PB → P 即所求'
+    ];
+    function draw(v){g.innerHTML='';const step=Math.round(v);
+      // 已知：边线 CD 与球门 AB
+      el('line',{x1:60,y1:220,x2:420,y2:220,stroke:'#333','stroke-width':'2'},g);txt(g,404,240,'CD','lbl small');
+      el('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:'#333','stroke-width':'3'},g);
+      el('circle',{cx:A[0],cy:A[1],r:4,fill:'#333'},g);txt(g,A[0]-16,A[1]-8,'A','lbl');
+      el('circle',{cx:B[0],cy:B[1],r:4,fill:'#333'},g);txt(g,B[0]-16,B[1]+4,'B','lbl');
+      txt(g,432,40,steps[step],'lbl small');
+      if(step>=1){
+        el('line',{x1:B[0],y1:B[1],x2:D[0],y2:D[1],stroke:'#888','stroke-dasharray':'5 4','stroke-width':'1.5'},g);
+        el('circle',{cx:D[0],cy:D[1],r:4,fill:'#333'},g);txt(g,D[0]-16,D[1]+18,'D','lbl');
+      }
+      if(step>=2){
+        // 中垂线圆规痕迹（以A、D为圆心画弧）
+        el('path',{d:`M ${A[0]+40},${M[1]} A 100 100 0 0 1 ${D[0]+40},${M[1]}`,fill:'none',stroke:'#bbb','stroke-dasharray':'3 3'},g);
+        el('line',{x1:190,y1:M[1],x2:250,y2:M[1],stroke:'#bbb','stroke-dasharray':'3 3'},g);
+        el('circle',{cx:M[0],cy:M[1],r:3,fill:'#666'},g);txt(g,M[0]-14,M[1]+16,'M','lbl small');
+        // 以 AD 为直径的半圆（圆心 M，半径 R=80，取右半）
+        el('path',{d:`M ${M[0]},${M[1]-R} A ${R} ${R} 0 0 1 ${M[0]},${M[1]+R}`,fill:'none',stroke:'var(--green)','stroke-width':'2.5'},g);
+        txt(g,300,150,'以AD为直径的半圆','lbl small');
+      }
+      if(step>=3){
+        // 过B作水平线（垂直AD）交半圆于 Q，保留圆规截弧痕迹
+        el('line',{x1:B[0],y1:B[1],x2:Q[0]+20,y2:B[1],stroke:'var(--orange)','stroke-width':'2'},g);
+        el('path',{d:`M ${B[0]+30},${B[1]} A 30 30 0 0 1 ${B[0]+18},${B[1]+24}`,fill:'none',stroke:'#bbb','stroke-dasharray':'3 3'},g);
+        el('circle',{cx:Q[0],cy:Q[1],r:5,fill:'var(--orange)'},g);txt(g,Q[0]+6,Q[1]-8,'Q','lbl small');
+        el('line',{x1:D[0],y1:D[1],x2:Q[0],y2:Q[1],stroke:'var(--orange)','stroke-dasharray':'4 4'},g);
+        txt(g,300,180,'DQ² = DA·DB（射影定理）','lbl small');
+      }
+      if(step>=4){
+        // 以D为圆心 DQ 为半径画弧交CD于P
+        el('path',{d:`M ${D[0]+DP},${D[1]} A ${DP} ${DP} 0 0 0 ${D[0]},${D[1]-DP}`,fill:'none',stroke:'var(--purple)','stroke-width':'2','stroke-dasharray':'4 3'},g);
+        el('circle',{cx:P[0],cy:P[1],r:6,fill:'var(--red)'},g);txt(g,P[0]-4,P[1]+20,'P','lbl');
+        el('line',{x1:P[0],y1:P[1],x2:A[0],y2:A[1],stroke:'var(--red)','stroke-width':'2'},g);
+        el('line',{x1:P[0],y1:P[1],x2:B[0],y2:B[1],stroke:'var(--red)','stroke-width':'2'},g);
+        txt(g,432,80,'P 对 AB 的视角最大','lbl');
+        txt(g,432,106,'∠APB > ∠AQB','lbl small');
+      }
+    }
+    const sf=setupCtrl(box,draw);sf(v=>'步骤 '+Math.round(v));}
+if(kind==='parab2'){const g=box.querySelector('#parab2G')||(()=>el('g',{id:'parab2G'},box.querySelector('svg.stage')))();
+    const a=0.5,axisYval=2.5;                 // 取 a=0.5 为例：C₁: y=0.5x²−x+1，对称轴 y=t−2=2.5
+    const f=(x)=>a*x*x+(2*a-2)*x+1;
+    const X=(x)=>200+x*45, Y=(y)=>250-y*32;
+    function draw(v){g.innerHTML='';const w=v/100;
+      // 坐标轴
+      el('line',{x1:30,y1:Y(0),x2:410,y2:Y(0),stroke:'#333','stroke-width':'1.2'},g);
+      el('line',{x1:X(0),y1:20,x2:X(0),y2:285,stroke:'#333','stroke-width':'1.2'},g);
+      txt(g,402,Y(0)+16,'x','lbl small');txt(g,X(0)+6,26,'y','lbl small');
+      // 对称轴 y=t−2
+      const ya=Y(axisYval);
+      el('line',{x1:30,y1:ya,x2:410,y2:ya,stroke:'#888','stroke-dasharray':'6 4','stroke-width':'1.6'},g);
+      txt(g,36,ya-8,'对称轴 y=t−2 = 2.5','lbl small');
+      // C₁（橙色，固定）
+      let d1='';for(let x=-2.5;x<=3.6;x+=0.08){d1+=(d1?' L':'M')+X(x)+','+Y(f(x));}
+      el('path',{d:d1,fill:'none',stroke:'var(--orange)','stroke-width':'2.5'},g);
+      txt(g,X(2.2),Y(f(2.2))-8,'C₁','lbl');
+      // 翻折中的曲线：y = (1−w)f(x) + w(2·axis−f(x))
+      if(w>0){
+        let dm='';for(let x=-2.5;x<=3.6;x+=0.08){const ym=(1-w)*f(x)+w*(2*axisYval-f(x));dm+=(dm?' L':'M')+X(x)+','+Y(ym);}
+        el('path',{d:dm,fill:'none',stroke:'var(--blue)','stroke-width':'2.5','stroke-opacity':String(w)},g);
+        if(w>=0.99) txt(g,X(2.2),Y(2*axisYval-f(2.2))-8,'C₂','lbl');
+      }
+      // 翻折箭头/追踪点：取 x=2.5 处显示点从 C₁ 翻到 C₂
+      const xp=2.5,yp=(1-w)*f(xp)+w*(2*axisYval-f(xp));
+      el('circle',{cx:X(xp),cy:Y(yp),r:5,fill:'var(--blue)'},g);
+      el('line',{x1:X(xp),y1:Y(f(xp)),x2:X(xp),y2:Y(2*axisYval-f(xp)),stroke:'#bbb','stroke-dasharray':'3 3'},g);
+      // 交点 Q：两曲线与对称轴的交点，横坐标恒为 −1
+      if(w>0.6){
+        const qx=-1,qy=axisYval;
+        el('circle',{cx:X(qx),cy:Y(qy),r:6,fill:'var(--red)'},g);
+        txt(g,X(qx)-30,Y(qy)-12,'Q(−1, t−2)','lbl');
+      }
+      // A(0,1) 在 C₁ 上
+      el('circle',{cx:X(0),cy:Y(1),r:4,fill:'var(--orange)'},g);txt(g,X(0)+6,Y(1)-8,'A(0,1)','lbl small');
+      // 右侧说明
+      txt(g,432,60,'C₁ 沿水平线翻折','lbl');
+      txt(g,432,88,'得到关于 y=t−2','lbl');
+      txt(g,432,112,'对称的抛物线 C₂','lbl');
+      txt(g,432,148,'交点 Q 必在对称轴上','lbl small');
+      txt(g,432,172,'f(−1)=−a+3=t−2','lbl small');
+      txt(g,432,196,'∴ Q 横坐标为 −1','lbl small');
+      txt(g,432,228,'翻折进度 '+Math.round(w*100)+'%','lbl small');
+    }
+    const sf=setupCtrl(box,draw);sf(v=>Math.round(v)+'%');}
+if(kind==='mid'){const g=box.querySelector('#midG')||(()=>el('g',{id:'midG'},box.querySelector('svg .stage')))();
+    function draw(step){g.innerHTML='';
+      const P=(x,y)=>[120+x*46,240-y*46];
+      const A=P(4,0),B=P(0,2),C=P(0,0),D=P(2,0),Pp=P(2,1);
+      el('polygon',{points:`${A} ${B} ${C}`,fill:'none',stroke:'#333','stroke-width':'2'},g);
+      el('line',{x1:B[0],y1:B[1],x2:D[0],y2:D[1],stroke:'#333','stroke-width':'1.5'},g);
+      el('line',{x1:C[0],y1:C[1],x2:Pp[0],y2:Pp[1],stroke:'#333','stroke-width':'1.5'},g);
+      [['A',A],['B',B],['C',C],['D',D],['P',Pp]].forEach(([s,p])=>txt(g,p[0]+5,p[1]-5,s,'lbl small'));
+      if(step>=1){const M=P(5/3,1/3);el('line',{x1:Pp[0],y1:Pp[1],x2:M[0],y2:M[1],stroke:'var(--blue)','stroke-width':'2'},g);txt(g,M[0]+5,M[1]+16,'M','lbl small');}
+      if(step>=2){const N=P(4/3,4/3);el('circle',{cx:N[0],cy:N[1],r:5,fill:'var(--orange)'},g);txt(g,N[0]+6,N[1]-6,'N','lbl small');el('line',{x1:C[0],y1:C[1],x2:N[0],y2:N[1],stroke:'var(--orange)','stroke-width':'2'},g);}
+      if(step>=3){const Q=P(1,1);el('circle',{cx:Q[0],cy:Q[1],r:5,fill:'var(--red)'},g);txt(g,Q[0]+6,Q[1]-6,'Q','lbl small');el('line',{x1:Pp[0],y1:Pp[1],x2:Q[0],y2:Q[1],stroke:'var(--green)','stroke-width':'2'},g);
+        txt(g,300,40,'PQ = 1, CQ = √2','lbl');txt(g,300,64,'CQ = √2·PQ','lbl');}
+    }
+    const sf=setupCtrl(box,draw);sf(v=>'步骤 '+Math.round(v));}
+  if(kind==='rotate'){const g=box.querySelector('#rotG')||(()=>el('g',{id:'rotG'},box.querySelector('svg .stage')))();
+    function draw(deg){g.innerHTML='';
+      const T=[300,170],N=[420,170];
+      el('circle',{cx:T[0],cy:T[1],r:4,fill:'#333'},g);txt(g,T[0]-14,T[1]+20,'T(t,s)','lbl small');
+      const r=Math.sqrt(2)*deg*0+120;
+      const a=deg*Math.PI/180;
+      const M=[T[0]+(N[0]-T[0])*Math.cos(a), T[1]-(N[0]-T[0])*Math.sin(a)];
+      el('line',{x1:T[0],y1:T[1],x2:N[0],y2:N[1],stroke:'#999','stroke-width':'2'},g);
+      el('circle',{cx:N[0],cy:N[1],r:5,fill:'var(--blue)'},g);txt(g,N[0]+8,N[1]+5,'N','lbl small');
+      el('line',{x1:T[0],y1:T[1],x2:M[0],y2:M[1],stroke:'var(--orange)','stroke-width':'2'},g);
+      el('circle',{cx:M[0],cy:M[1],r:5,fill:'var(--orange)'},g);txt(g,M[0]+8,M[1]-8,'M','lbl small');
+      txt(g,430,60,'旋转 '+deg.toFixed(0)+'°','lbl');
+    }
+    const sf=setupCtrl(box,draw);sf(v=>v.toFixed(0)+'°');}
+ });
+}
+</script>
+<script>window.addEventListener('load',()=>initAnims());</script>
+</body></html>

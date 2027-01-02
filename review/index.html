@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, noarchive">
+<title>期末复习讲义 · 有数</title>
+<link rel="icon" href="../site-assets/mark.png">
+<style>
+:root{--ink:#183d39;--paper:#fcfaf4;--green:#185d50;--rule:#dedfd1;--grey:#596b61;--sand:#f2d99c;--soft:#e9f2ea}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(640px 285px at 74% 97px,#f6edda60,transparent),var(--paper);min-height:100vh}
+button,input{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{border:none;background:none;padding:0}a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #cc741e;outline-offset:2px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
+.defs{position:absolute;width:0;height:0}
+main{max-width:1140px;padding:0 40px 46px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);min-height:69px}
+.logo,.whole,nav,label,.filter,li,li a,li button,footer{display:flex;align-items:center}
+.logo{gap:10px;font-size:21px;font-weight:700;letter-spacing:.08em}.logo img{border-radius:9px;width:32px;height:32px}
+.logo span{color:var(--grey);font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.16em;margin:3px 0 0 2px}
+.whole{gap:6px;font-size:14px;min-height:44px;font-weight:600;color:var(--green)}.whole svg{width:18px}
+.hero{position:relative;display:flex;align-items:center;gap:24px;justify-content:space-between;padding:21px 0 23px}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(32px,4.1vw,48px);line-height:1.25;margin:0;letter-spacing:.035em}
+h1::after{content:"";background:#d99432;display:inline-block;width:.14em;height:.14em;border-radius:50%;margin-left:.13em}
+.hero p{font-size:14px;color:var(--grey);margin:6px 0 0}
+.art{position:relative;display:block;flex:none;transform:rotate(5deg);margin:0 13px 0 0}
+.art img{width:96px;display:block;filter:drop-shadow(1px 5px 4px #43310512)}.art:after{content:"";position:absolute;top:1px;left:30%;width:40%;height:12px;background:#ecc67c88;transform:rotate(-12deg);clip-path:polygon(0 0,100% 6%,96% 32%,100% 55%,95% 78%,100% 100%,0 96%,3% 68%,0 42%,6% 19%)}
+.filter{justify-content:space-between;gap:16px;margin-bottom:18px}
+nav{gap:4px}nav button{font-size:15px;min-height:41px;border-radius:24px;padding:0 19px;color:#435e56;font-weight:550;white-space:nowrap}nav button[aria-pressed=true]{color:white;background:var(--green)}
+label{gap:7px;border-radius:12px;background:#fffefa;border:1px solid var(--rule);padding:0 13px;color:#64766e;width:264px;max-width:42%}
+label:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #185d5018}label svg{width:17px}input[type=search]{width:100%;height:42px;min-width:0;outline:0;background:transparent;border:0;color:var(--ink);font-size:15px}input::placeholder{color:#6b776d}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:2px solid #8aa294}
+li{gap:4px;min-width:0;position:relative;border-bottom:1px solid var(--rule)}
+li a{flex:1;gap:15px;min-width:0;min-height:85px;padding:14px 0 14px 2px;transition:color .14s}
+.grade{flex:none;background:#e1ede4;color:#205c4d;border-radius:10px 10px 3px 10px;font-weight:650;letter-spacing:.04em;font-size:13px;display:grid;place-items:center;width:43px;height:43px}
+.eight .grade{background:#e6edf5;color:#365a7d}.seven .grade{background:#f6e8d4;color:#89501b}.topic .grade{background:#efe6ee;color:#755072}
+.desc{flex:1;min-width:0}strong,small{display:block}strong{font-size:17px;line-height:1.5;font-weight:650;letter-spacing:.015em}small{color:var(--grey);font-size:13px;line-height:1.6;margin-top:3px}i{display:inline-block;height:10px;width:1px;background:#adb8ae;vertical-align:-.5px;margin:0 10px}
+a svg{color:#68897b;transition:transform .15s}li button{position:relative;justify-content:center;color:#48695f;width:44px;height:44px;flex:none;border-radius:12px}
+li button svg{width:17px}li button:before{content:"";position:absolute;left:0;width:1px;height:19px;background:var(--rule)}
+@media(hover:hover){li a:hover,button.whole:hover{color:#99611e}li a:hover svg{transform:translate(2px,-2px);color:#99611e}nav button[aria-pressed=false]:hover,li button:hover{background:var(--soft)}}
+[hidden]{display:none!important}
+footer{font-size:13px;color:var(--grey);gap:7px;margin-top:24px;justify-content:flex-start}footer svg{width:15px}
+#empty{text-align:center;margin:48px 0;color:var(--grey)}#reset{font-weight:bold;padding:10px 18px;color:var(--green)}
+#notice{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#194c43;color:white;border-radius:14px;padding:13px 20px;text-align:center;box-shadow:0 4px 15px #19291c30;z-index:9;font-size:15px;width:max-content;max-width:90vw}#notice:empty{display:none}
+dialog{border:1px solid var(--rule);border-radius:18px;max-width:min(460px,95%);padding:22px;color:var(--ink);background:var(--paper)}dialog::backdrop{background:#1d352f5c}dialog input{display:block;width:100%;margin:16px 0;padding:12px}dialog button{background:var(--green);color:white;border-radius:12px;padding:10px 24px}
+@media(max-width:965px){main{padding:0 28px 45px}ul{column-gap:27px}li a{gap:12px}strong{font-size:16px}.grade{width:39px;height:39px}small{font-size:12px}nav button{padding:0 15px}}
+@media(max-width:820px){ul{grid-template-columns:1fr}main{max-width:720px}li a{min-height:78px}.filter{flex-wrap:wrap;gap:12px}nav{justify-content:space-between;order:2;width:100%}label{width:100%;max-width:none}nav button{flex:1;padding:0 9px;font-size:15px}input[type=search]{font-size:16px}.hero{padding:19px 0}.art img{width:80px}h1{font-size:36px}}
+@media(max-width:520px){main{padding:0 18px 34px}header{min-height:60px}.logo{font-size:18px;gap:8px}.logo span{font-size:9px;letter-spacing:.11em}.whole{font-size:13px}.hero{gap:4px}.art{margin-right:1px}.art img{width:70px}h1{font-size:30px}.hero p{font-size:12px}.filter{margin-bottom:11px;gap:10px}nav button{min-height:39px;font-size:14px;padding:0 6px}li a{gap:10px;padding:13px 0}.grade{font-size:12px;width:36px;height:36px}li a svg{width:17px}li{gap:1px}small{font-size:12px}i{margin:0 7px}strong{font-size:16px}.art:after{height:10px}footer{font-size:12px}}
+@media(max-width:360px){main{padding-inline:12px}.logo span{display:none}li a svg{display:none}h1{font-size:26px}nav button{padding:0 3px}.art img{width:62px}strong{font-size:15px}}
+</style></head><body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5A2.5 2.5 0 0 0 2.5 5v8.5A1.5 1.5 0 0 0 4 15h1"/></symbol>
+</defs></svg>
+<main>
+<header><a class="logo" href="../" aria-label="有数首页"><img src="../site-assets/mark.png" alt="">有数<span>MATH YANG</span></a>
+<button class="whole copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/"><svg aria-hidden="true"><use href="#copy"/></svg>复制目录链接</button></header>
+<div class="hero"><div><h1>期末复习讲义</h1><p id="summary" aria-live="polite">共 39 份，点击标题打开讲义。</p></div><div class="art"><img src="../site-assets/cat.png" alt=""></div></div>
+<div class="filter"><nav aria-label="按年级筛选">
+<button aria-pressed="true">全部</button><button aria-pressed="false">七上</button><button aria-pressed="false">八上</button><button aria-pressed="false">九上</button><button aria-pressed="false">专题</button>
+</nav><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="搜索讲义" placeholder="搜学校、卷名或专题"></label></div>
+<ul><li class="nine" data-g="九上" data-tags="九上 期末第1讲 · 基础串讲 一元二次方程与函数 期末1 第一讲">
+ <a href="../review/g9/lesson-1.html" data-k="n65" aria-label="打开九上 期末第1讲 · 基础串讲"><span class="grade">九上</span>
+ <span class="desc"><strong>期末第1讲 · 基础串讲</strong><small>一元二次方程与函数<i></i>57 页</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/g9/lesson-1.html" title="复制本讲链接" aria-label="复制期末第1讲 · 基础串讲的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 期末第2讲 · 重点题型突破 函数、旋转与圆 期末2 第二讲">
+ <a href="../review/g9/lesson-2.html" data-k="n71" aria-label="打开九上 期末第2讲 · 重点题型突破"><span class="grade">九上</span>
+ <span class="desc"><strong>期末第2讲 · 重点题型突破</strong><small>函数、旋转与圆<i></i>26 页</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/g9/lesson-2.html" title="复制本讲链接" aria-label="复制期末第2讲 · 重点题型突破的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 期末第3讲 · 综合压轴与考前实战 综合题与考前训练 期末3 第三讲">
+ <a href="../review/g9/lesson-3.html" data-k="n77" aria-label="打开九上 期末第3讲 · 综合压轴与考前实战"><span class="grade">九上</span>
+ <span class="desc"><strong>期末第3讲 · 综合压轴与考前实战</strong><small>综合题与考前训练<i></i>36 页</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/g9/lesson-3.html" title="复制本讲链接" aria-label="复制期末第3讲 · 综合压轴与考前实战的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="初三 2026 代综 二次函数 交点 八图">
+ <a href="../g09a/final/2026/key/cf/26.html" data-k="cf26" aria-label="打开九上 陈分 · 代数综合 · 第 26 题"><span class="grade">九上</span>
+ <span class="desc"><strong>陈分 · 代数综合 · 第 26 题</strong><small>模拟 1、2、3、4、6<i></i>5 套合讲</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g09a/final/2026/key/cf/26.html" title="复制本讲链接" aria-label="复制陈分 · 代数综合 · 第 26 题的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="初三 模拟4 陈分4 2026 数轴">
+ <a href="../g09a/final/cf/mock4.html" data-k="cf4" aria-label="打开九上 陈分 · 期末模拟（四）"><span class="grade">九上</span>
+ <span class="desc"><strong>陈分 · 期末模拟（四）</strong><small>勾、股、弦与内切圆等<i></i>13 组讲解</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g09a/final/cf/mock4.html" title="复制本讲链接" aria-label="复制陈分 · 期末模拟（四）的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="初三 模拟6 陈分6 2026">
+ <a href="../g09a/final/cf/mock6.html" data-k="cf6" aria-label="打开九上 陈分 · 期末模拟（六）"><span class="grade">九上</span>
+ <span class="desc"><strong>陈分 · 期末模拟（六）</strong><small>反比例函数与三角形面积等<i></i>9 组讲解</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g09a/final/cf/mock6.html" title="复制本讲链接" aria-label="复制陈分 · 期末模拟（六）的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="初三 人朝 2026">
+ <a href="../g09a/final/rdfcy/mock.html" data-k="rcha" aria-label="打开九上 人大附朝阳 · 期末模拟"><span class="grade">九上</span>
+ <span class="desc"><strong>人大附朝阳 · 期末模拟</strong><small>工人分配与最大利润等<i></i>6 题</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g09a/final/rdfcy/mock.html" title="复制本讲链接" aria-label="复制人大附朝阳 · 期末模拟的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="初三 限时14 人大附朝阳">
+ <a href="../g09a/review/rdfcy/timed-14.html" data-k="hw14" aria-label="打开九上 人朝 · 限时作业 14"><span class="grade">九上</span>
+ <span class="desc"><strong>人朝 · 限时作业 14</strong><small>从窗帘轨道的弧长求半径等<i></i>10 组讲解</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g09a/review/rdfcy/timed-14.html" title="复制本讲链接" aria-label="复制人朝 · 限时作业 14的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="初三 东直门 模拟4">
+ <a href="../g09a/final/dzm/mock4-0c1cae6e.html" data-k="dzm" aria-label="打开九上 东直门中学 · 期末模拟（四）"><span class="grade">九上</span>
+ <span class="desc"><strong>东直门中学 · 期末模拟（四）</strong><small>圆内动点到圆心的距离等<i></i>6 题</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g09a/final/dzm/mock4-0c1cae6e.html" title="复制本讲链接" aria-label="复制东直门中学 · 期末模拟（四）的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="初三 模拟 2026 二中">
+ <a href="../g09a/final/ez/comprehensive.html" data-k="ez" aria-label="打开九上 二中 · 期末综合练习"><span class="grade">九上</span>
+ <span class="desc"><strong>二中 · 期末综合练习</strong><small>停靠点、圆与函数等<i></i>7 组讲解</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g09a/final/ez/comprehensive.html" title="复制本讲链接" aria-label="复制二中 · 期末综合练习的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 陈分 · 周测 10 错题精讲与动态演示 陈分周测10">
+ <a href="../review/week10/index.html" data-k="n208" aria-label="打开九上 陈分 · 周测 10"><span class="grade">九上</span>
+ <span class="desc"><strong>陈分 · 周测 10</strong><small>错题精讲与动态演示<i></i>10 题</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/week10/index.html" title="复制本讲链接" aria-label="复制陈分 · 周测 10的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 陈分 · 周测 10 关联点 圆环本质与关联值 陈分周测10">
+ <a href="../review/week10/related.html" data-k="n209" aria-label="打开九上 陈分 · 周测 10 关联点"><span class="grade">九上</span>
+ <span class="desc"><strong>陈分 · 周测 10 关联点</strong><small>圆环本质与关联值<i></i>演示</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/week10/related.html" title="复制本讲链接" aria-label="复制陈分 · 周测 10 关联点的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 期末模拟（二） · 重点题讲解 选填与综合题 模拟2">
+ <a href="../review/mock2/main.html" data-k="n55" aria-label="打开九上 期末模拟（二） · 重点题讲解"><span class="grade">九上</span>
+ <span class="desc"><strong>期末模拟（二） · 重点题讲解</strong><small>选填与综合题<i></i>8 题</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/mock2/main.html" title="复制本讲链接" aria-label="复制期末模拟（二） · 重点题讲解的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 期末模拟（二） · 第 27 题 旋转探究 模拟2">
+ <a href="../review/mock2/q27.html" data-k="n52" aria-label="打开九上 期末模拟（二） · 第 27 题"><span class="grade">九上</span>
+ <span class="desc"><strong>期末模拟（二） · 第 27 题</strong><small>旋转探究<i></i>演示</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/mock2/q27.html" title="复制本讲链接" aria-label="复制期末模拟（二） · 第 27 题的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 期末模拟（二） · 第 28 题 像与关联线段 模拟2">
+ <a href="../review/mock2/q28.html" data-k="n53" aria-label="打开九上 期末模拟（二） · 第 28 题"><span class="grade">九上</span>
+ <span class="desc"><strong>期末模拟（二） · 第 28 题</strong><small>像与关联线段<i></i>演示</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/mock2/q28.html" title="复制本讲链接" aria-label="复制期末模拟（二） · 第 28 题的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 新定义 · 互动讲解 西城、东城、丰台">
+ <a href="../review/definition/main.html" data-k="n92" aria-label="打开九上 新定义 · 互动讲解"><span class="grade">九上</span>
+ <span class="desc"><strong>新定义 · 互动讲解</strong><small>西城、东城、丰台<i></i>演示</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/definition/main.html" title="复制本讲链接" aria-label="复制新定义 · 互动讲解的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 新定义 · 讲解提纲 圆环、弦与边界">
+ <a href="../review/definition/guide.html" data-k="n93" aria-label="打开九上 新定义 · 讲解提纲"><span class="grade">九上</span>
+ <span class="desc"><strong>新定义 · 讲解提纲</strong><small>圆环、弦与边界<i></i>阅读</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/definition/guide.html" title="复制本讲链接" aria-label="复制新定义 · 讲解提纲的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 圆与旋转 · 圆环与正方形 哪一块是交集">
+ <a href="../review/rotation/ring.html" data-k="n89" aria-label="打开九上 圆与旋转 · 圆环与正方形"><span class="grade">九上</span>
+ <span class="desc"><strong>圆与旋转 · 圆环与正方形</strong><small>哪一块是交集<i></i>演示</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/rotation/ring.html" title="复制本讲链接" aria-label="复制圆与旋转 · 圆环与正方形的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 圆与旋转 · 旋转探究 北师大实验">
+ <a href="../review/rotation/explore.html" data-k="n90" aria-label="打开九上 圆与旋转 · 旋转探究"><span class="grade">九上</span>
+ <span class="desc"><strong>圆与旋转 · 旋转探究</strong><small>北师大实验<i></i>演示</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/rotation/explore.html" title="复制本讲链接" aria-label="复制圆与旋转 · 旋转探究的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="nine" data-g="九上" data-tags="九上 圆与旋转 · 直径与弦 圆的探究">
+ <a href="../review/rotation/chord.html" data-k="n91" aria-label="打开九上 圆与旋转 · 直径与弦"><span class="grade">九上</span>
+ <span class="desc"><strong>圆与旋转 · 直径与弦</strong><small>圆的探究<i></i>演示</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/rotation/chord.html" title="复制本讲链接" aria-label="复制圆与旋转 · 直径与弦的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="eight" data-g="八上" data-tags="八上 期末第1讲 · 基础串讲 三角形、全等与轴对称 期末1 第一讲">
+ <a href="../review/g8/lesson-1.html" data-k="n216" aria-label="打开八上 期末第1讲 · 基础串讲"><span class="grade">八上</span>
+ <span class="desc"><strong>期末第1讲 · 基础串讲</strong><small>三角形、全等与轴对称<i></i>32 页</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/g8/lesson-1.html" title="复制本讲链接" aria-label="复制期末第1讲 · 基础串讲的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="eight" data-g="八上" data-tags="八上 期末第2讲 · 重难点突破 几何证明与分式方程 期末2 第二讲">
+ <a href="../review/g8/lesson-2.html" data-k="n224" aria-label="打开八上 期末第2讲 · 重难点突破"><span class="grade">八上</span>
+ <span class="desc"><strong>期末第2讲 · 重难点突破</strong><small>几何证明与分式方程<i></i>15 页</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/g8/lesson-2.html" title="复制本讲链接" aria-label="复制期末第2讲 · 重难点突破的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="eight" data-g="八上" data-tags="八上 期末第3讲 · 综合压轴 最短路径与辅助线 期末3 第三讲">
+ <a href="../review/g8/lesson-3.html" data-k="n232" aria-label="打开八上 期末第3讲 · 综合压轴"><span class="grade">八上</span>
+ <span class="desc"><strong>期末第3讲 · 综合压轴</strong><small>最短路径与辅助线<i></i>8 页</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/g8/lesson-3.html" title="复制本讲链接" aria-label="复制期末第3讲 · 综合压轴的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="eight" data-g="八上" data-tags="初二 数学周练12">
+ <a href="../g08a/review/cw/math-week-12.html" data-k="cw1" aria-label="打开八上 朝外 · 数学周练 12"><span class="grade">八上</span>
+ <span class="desc"><strong>朝外 · 数学周练 12</strong><small>首题为轴对称图形<i></i>28 题</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g08a/review/cw/math-week-12.html" title="复制本讲链接" aria-label="复制朝外 · 数学周练 12的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="eight" data-g="八上" data-tags="初二 周练习12">
+ <a href="../g08a/review/cw/practice-12.html" data-k="cw2" aria-label="打开八上 朝外 · 周练习 12"><span class="grade">八上</span>
+ <span class="desc"><strong>朝外 · 周练习 12</strong><small>首题为最简二次根式<i></i>21 题</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g08a/review/cw/practice-12.html" title="复制本讲链接" aria-label="复制朝外 · 周练习 12的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="seven" data-g="七上" data-tags="七上 期末第1讲 · 基础串讲 有理数与一元一次方程 期末1 第一讲">
+ <a href="../review/g7/lesson-1.html" data-k="n4" aria-label="打开七上 期末第1讲 · 基础串讲"><span class="grade">七上</span>
+ <span class="desc"><strong>期末第1讲 · 基础串讲</strong><small>有理数与一元一次方程<i></i>34 页</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/g7/lesson-1.html" title="复制本讲链接" aria-label="复制期末第1讲 · 基础串讲的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="seven" data-g="七上" data-tags="七上 期末第2讲 · 重难点突破 代入、方程应用与角的分类 期末2 第二讲">
+ <a href="../review/g7/lesson-2.html" data-k="n12" aria-label="打开七上 期末第2讲 · 重难点突破"><span class="grade">七上</span>
+ <span class="desc"><strong>期末第2讲 · 重难点突破</strong><small>代入、方程应用与角的分类<i></i>17 页</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/g7/lesson-2.html" title="复制本讲链接" aria-label="复制期末第2讲 · 重难点突破的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="seven" data-g="七上" data-tags="七上 期末第3讲 · 综合压轴 数轴动点与新定义 期末3 第三讲">
+ <a href="../review/g7/lesson-3.html" data-k="n20" aria-label="打开七上 期末第3讲 · 综合压轴"><span class="grade">七上</span>
+ <span class="desc"><strong>期末第3讲 · 综合压轴</strong><small>数轴动点与新定义<i></i>8 页</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/g7/lesson-3.html" title="复制本讲链接" aria-label="复制期末第3讲 · 综合压轴的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="seven" data-g="七上" data-tags="七年级 初一 七上数学 同类题">
+ <a href="../g07a/review/1230-52ed6d74.html" data-k="seven" aria-label="打开七上 错题讲评与同类练习"><span class="grade">七上</span>
+ <span class="desc"><strong>错题讲评与同类练习</strong><small>计数单位、科学记数法等<i></i>4 组讲解</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/g07a/review/1230-52ed6d74.html" title="复制本讲链接" aria-label="复制错题讲评与同类练习的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 九年级 初三">
+ <a href="../review/topics/tangents.html" data-k="tangent" aria-label="打开专题 圆的切线"><span class="grade">专题</span>
+ <span class="desc"><strong>圆的切线</strong><small>切线证明与辅助线<i></i>2 例 3 练</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/topics/tangents.html" title="复制本讲链接" aria-label="复制圆的切线的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 圆的综合问题 两个中点怎么用">
+ <a href="../review/circle-midpoints.html" data-k="n34" aria-label="打开专题 圆的综合问题"><span class="grade">专题</span>
+ <span class="desc"><strong>圆的综合问题</strong><small>两个中点怎么用<i></i>讲稿</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/circle-midpoints.html" title="复制本讲链接" aria-label="复制圆的综合问题的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 北京填空讲评 中考与一模、二模对读">
+ <a href="../review/beijing-fill.html" data-k="n33" aria-label="打开专题 北京填空讲评"><span class="grade">专题</span>
+ <span class="desc"><strong>北京填空讲评</strong><small>中考与一模、二模对读<i></i>讲评</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/beijing-fill.html" title="复制本讲链接" aria-label="复制北京填空讲评的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 海淀一模重点练习 按原卷题号讲解">
+ <a href="../review/hd-first.html" data-k="n36" aria-label="打开专题 海淀一模重点练习"><span class="grade">专题</span>
+ <span class="desc"><strong>海淀一模重点练习</strong><small>按原卷题号讲解<i></i>授课</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/hd-first.html" title="复制本讲链接" aria-label="复制海淀一模重点练习的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 海淀二模 · 互动讲评 选题与讲解">
+ <a href="../review/hd-second.html" data-k="n39" aria-label="打开专题 海淀二模 · 互动讲评"><span class="grade">专题</span>
+ <span class="desc"><strong>海淀二模 · 互动讲评</strong><small>选题与讲解<i></i>讲评</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/hd-second.html" title="复制本讲链接" aria-label="复制海淀二模 · 互动讲评的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 海淀二模 · 专题对练 按考点选题">
+ <a href="../review/hd-pairs.html" data-k="n37" aria-label="打开专题 海淀二模 · 专题对练"><span class="grade">专题</span>
+ <span class="desc"><strong>海淀二模 · 专题对练</strong><small>按考点选题<i></i>对练</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/hd-pairs.html" title="复制本讲链接" aria-label="复制海淀二模 · 专题对练的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 海淀二模 · 二次函数对练 二次函数专题">
+ <a href="../review/hd-quadratics.html" data-k="n38" aria-label="打开专题 海淀二模 · 二次函数对练"><span class="grade">专题</span>
+ <span class="desc"><strong>海淀二模 · 二次函数对练</strong><small>二次函数专题<i></i>对练</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/hd-quadratics.html" title="复制本讲链接" aria-label="复制海淀二模 · 二次函数对练的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 海淀二模 · 课堂练习 农产品装箱等变式">
+ <a href="../review/hd-practice.html" data-k="n43" aria-label="打开专题 海淀二模 · 课堂练习"><span class="grade">专题</span>
+ <span class="desc"><strong>海淀二模 · 课堂练习</strong><small>农产品装箱等变式<i></i>练习</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/hd-practice.html" title="复制本讲链接" aria-label="复制海淀二模 · 课堂练习的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 相似三角形的对应边与比例 按对应角排列顶点">
+ <a href="../review/similar-triangles.html" data-k="n46" aria-label="打开专题 相似三角形的对应边与比例"><span class="grade">专题</span>
+ <span class="desc"><strong>相似三角形的对应边与比例</strong><small>按对应角排列顶点<i></i>学生思路</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/similar-triangles.html" title="复制本讲链接" aria-label="复制相似三角形的对应边与比例的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li>
+<li class="topic" data-g="专题" data-tags="专题 用字母思考 中英对照与音标">
+ <a href="../review/letters.html" data-k="n45" aria-label="打开专题 用字母思考"><span class="grade">专题</span>
+ <span class="desc"><strong>用字母思考</strong><small>中英对照与音标<i></i>阅读</small></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+ <button type="button" class="copy" data-url="https://popcorn-cdc.github.io/geo-figs/review/letters.html" title="复制本讲链接" aria-label="复制用字母思考的链接"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+</li></ul>
+<div id="empty" hidden>没有找到对应的讲义。<button id="reset">查看全部</button></div>
+<footer><svg aria-hidden="true"><use href="#copy"/></svg>用讲义右侧的复制按钮，可单独分享这一份。</footer>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog><strong>手动复制链接</strong><input aria-label="讲义链接" readonly><button>完成</button></dialog>
+</main>
+<script>
+const all = sel=>Array.from(document.querySelectorAll(sel)),one=sel=>document.querySelector(sel);
+const rows=all('li'), f=all('nav button'),q=one('input[type=search]'),dialog=one('dialog');
+let which='全部',timer;
+function tidy(s){return s.normalize('NFKC').toLowerCase().replace(/[\s·、()（）]/g,'')}
+function filter(){
+ const terms=q.value.trim().split(/\s+/).map(tidy);
+ for(const btn of f)btn.setAttribute('aria-pressed',String(btn.textContent===which));
+ let n=0;for(const item of rows){const text=tidy(item.textContent+item.dataset.tags);
+ item.hidden=!(which==='全部'||which===item.dataset.g)||!terms.every(t=>text.includes(t));if(!item.hidden)n++}
+ one('#empty').hidden=n>0;
+ one('#summary').textContent=(which==='全部'&&!q.value?'共 ':'找到 ')+n+' 份，点击标题打开讲义。'
+}
+for(const b of f)b.addEventListener('click',()=>{which=b.textContent;filter()});
+q.addEventListener('input',filter);one('#reset').onclick=()=>{which='全部';q.value='';filter();q.focus()};
+one('dialog button').onclick=()=>dialog.close();one('dialog input').onclick=e=>e.target.select();
+async function copy(b){
+ const text=b.dataset.url;let ok=false;
+ if(window.isSecureContext&&navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);ok=true}catch{}}
+ if(!ok){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch{}t.remove();b.focus({preventScroll:true})}
+ if(!ok){one('dialog input').value=text;dialog.showModal();one('dialog input').select();return}
+ const note=one('#notice');note.textContent=b.closest('li')?'已复制本讲链接':'已复制目录链接';clearTimeout(timer);timer=setTimeout(()=>note.textContent='',1800)
+}
+for(const b of all('.copy'))b.onclick=()=>copy(b);
+window.addEventListener('pageshow',filter);
+</script></body></html>
